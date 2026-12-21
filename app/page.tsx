@@ -80,7 +80,7 @@ export default function Home() {
       <StructuredData />
       <main className="overflow-x-clip">
         {/* Hero: he is the node the line runs into. */}
-        <section aria-labelledby="hero-name" className="relative flex min-h-[min(100svh,56rem)] flex-col pb-20 lg:pb-24">
+        <section aria-labelledby="hero-name" className="relative flex flex-col pb-16 lg:min-h-[min(100svh,56rem)] lg:pb-24">
           <div className={`${wrap} relative z-10 flex justify-end pt-8`}>
             <a href="#contact" className={`${link} text-[0.9375rem] text-(--pm-text-2)`}>
               {contact.title}
@@ -88,28 +88,28 @@ export default function Home() {
           </div>
 
           <div className="relative mt-6 flex-1 lg:mt-4 lg:flex lg:min-h-[min(50vw,46rem)] lg:flex-col lg:justify-center">
-            <div className="arrive pointer-events-none relative z-[1] ml-auto -mr-[22vw] aspect-square w-[80vw] overflow-hidden rounded-full sm:-mr-[14vw] sm:w-[60vw] lg:absolute lg:top-0 lg:-right-[9rem] lg:mr-0 lg:w-[min(50vw,46rem)]">
+            <div className="arrive pointer-events-none relative z-[1] ml-auto -mr-[18vw] aspect-square w-[94vw] overflow-hidden rounded-full sm:-mr-[14vw] sm:w-[60vw] lg:absolute lg:top-0 lg:-right-[9rem] lg:mr-0 lg:w-[min(50vw,46rem)]">
               <Image
                 src={person.portrait}
                 alt={`Portrait of ${person.name}`}
                 fill
                 priority
-                sizes="(min-width: 1024px) 50vw, 80vw"
+                sizes="(min-width: 1024px) 50vw, 94vw"
                 className="object-cover object-[50%_30%] saturate-[0.9]"
               />
               <span aria-hidden className="absolute inset-0 rounded-full ring-1 ring-(--pm-hair-strong) ring-inset" />
             </div>
 
-            <div className={`${wrap} relative z-[2] mt-10 lg:mt-0`}>
+            <div className={`${wrap} relative z-[2] -mt-[19vw] sm:-mt-[10vw] lg:mt-0`}>
               <h1
                 id="hero-name"
-                className="font-display max-w-[9ch] text-[clamp(3.5rem,15vw,5rem)] leading-[0.92] tracking-[-0.04em] lg:text-[min(8.2vw,7.75rem)]"
+                className="font-display max-w-[9ch] text-[clamp(3.5rem,18.5vw,6rem)] leading-[0.9] max-lg:[text-shadow:0_2px_24px_var(--pm-ground)] tracking-[-0.04em] lg:text-[min(8.2vw,7.75rem)]"
               >
                 {person.name}
               </h1>
             </div>
 
-            <div aria-hidden className="relative z-0 my-9 flex items-center lg:my-11">
+            <div aria-hidden className="relative z-0 my-8 flex items-center lg:my-11">
               <div className="w-6 shrink-0 sm:w-10 lg:w-[max(2.5rem,calc((100vw-75rem)/2+2.5rem))]" />
               <Node />
               <span className="draw block h-px flex-1 bg-(--pm-hair-strong)" />
@@ -125,17 +125,23 @@ export default function Home() {
         </section>
 
         {/* What I do now: a horizontal chain, one node per service. */}
-        <section aria-labelledby="services" className={`${wrap} pt-16 pb-24 lg:pt-20 lg:pb-28`}>
+        <section aria-labelledby="services" className={`${wrap} pt-8 pb-16 sm:pb-24 lg:pt-20 lg:pb-28`}>
           <h2 id="services" className={h2}>
             {services.title}
           </h2>
-          <ol className="relative mt-12 grid gap-12 md:mt-16 md:grid-cols-3 md:gap-10">
+          <ol className="relative mt-10 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-10">
             <span aria-hidden className="absolute top-[4.5px] right-0 left-0 hidden h-px bg-(--pm-hair-strong) md:block" />
             {services.items.map((s) => (
-              <li key={s.name} className="relative">
-                <Node className="ring-4 ring-(--pm-ground)" />
-                <h3 className="font-display mt-6 text-[1.625rem] leading-tight tracking-[-0.02em]">{s.name}</h3>
-                <p className="mt-3 max-w-[34ch] text-[1.0625rem] leading-[1.65] text-(--pm-text-2)">{s.body}</p>
+              <li key={s.name} className="group/item relative grid grid-cols-[10px_1fr] gap-x-5 md:block">
+                <span
+                  aria-hidden
+                  className="absolute top-[1.1rem] -bottom-[3.25rem] left-[4.5px] w-px bg-(--pm-hair-strong) group-last/item:hidden md:hidden"
+                />
+                <Node className="mt-[0.7rem] ring-4 ring-(--pm-ground) md:mt-0" />
+                <div>
+                  <h3 className="font-display text-[1.625rem] leading-tight tracking-[-0.02em] md:mt-6">{s.name}</h3>
+                  <p className="mt-3 max-w-[34ch] text-[1.0625rem] leading-[1.65] text-(--pm-text-2)">{s.body}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -143,7 +149,7 @@ export default function Home() {
 
         {/* How I work: heading holds still while the principles scroll past. */}
         <section aria-labelledby="principles" className="border-t border-(--pm-hair)">
-          <div className={`${wrap} grid gap-10 py-24 lg:grid-cols-12 lg:py-28`}>
+          <div className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:py-28`}>
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-16">
                 <h2 id="principles" className={h2}>
@@ -177,12 +183,12 @@ export default function Home() {
 
         {/* Selected work: one case told properly, then the room it sits in. */}
         <section aria-labelledby="work" className="border-t border-(--pm-hair)">
-          <div className={`${wrap} py-24 lg:py-28`}>
+          <div className={`${wrap} py-16 sm:py-24 lg:py-28`}>
             <h2 id="work" className={h2}>
               {work.title}
             </h2>
 
-            <article aria-labelledby="work-featured" className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
+            <article aria-labelledby="work-featured" className="mt-10 grid gap-10 sm:mt-14 sm:gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-5">
                 <h3 id="work-featured">
                   <Image src={featured.logo} alt={featured.name} width={155} height={50} className="h-11 w-auto" />
@@ -196,7 +202,7 @@ export default function Home() {
               </div>
 
               <div className="lg:col-span-6 lg:col-start-7">
-                <dl className="grid grid-cols-3 gap-6 border-y border-(--pm-hair) py-8">
+                <dl className="grid grid-cols-3 gap-4 border-y sm:gap-6 border-(--pm-hair) py-8">
                   {featured.results.map((r) => (
                     <div key={r.label} className="flex flex-col-reverse justify-end gap-2">
                       <dt className="text-[0.9375rem] leading-snug text-(--pm-muted)">{r.label}</dt>
@@ -208,9 +214,9 @@ export default function Home() {
               </div>
             </article>
 
-            <div className="mt-20 border-t border-(--pm-hair) pt-10 lg:mt-28">
+            <div className="mt-14 border-t border-(--pm-hair) pt-10 sm:mt-20 lg:mt-28">
               <h3 className="text-[0.9375rem] text-(--pm-muted)">{work.clientsLabel}</h3>
-              <ul className="mt-8 flex flex-wrap items-center gap-x-12 gap-y-10 lg:justify-between">
+              <ul className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-9 sm:flex sm:flex-wrap sm:gap-x-12 sm:gap-y-10 lg:justify-between">
                 {work.clients.map((c) => (
                   <li key={c.name}>
                     <ClientLogo name={c.name} logo={c.logo} />
@@ -223,7 +229,7 @@ export default function Home() {
 
         {/* Writing: a dated index. */}
         <section aria-labelledby="writing" className="border-t border-(--pm-hair)">
-          <div className={`${wrap} grid gap-10 py-24 lg:grid-cols-12 lg:py-28`}>
+          <div className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:py-28`}>
             <div className="lg:col-span-4">
               <h2 id="writing" className={h2}>
                 {writing.title}
@@ -258,12 +264,12 @@ export default function Home() {
 
         {/* Building in the open and Background share a band: two short lists, side by side. */}
         <div className="border-t border-(--pm-hair)">
-          <div className={`${wrap} grid gap-20 py-24 lg:grid-cols-12 lg:gap-10 lg:py-28`}>
+          <div className={`${wrap} grid gap-16 py-16 sm:gap-20 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28`}>
             <section aria-labelledby="projects" className="lg:col-span-6">
               <h2 id="projects" className={h2}>
                 {projects.title}
               </h2>
-              <ul className="mt-12 space-y-12">
+              <ul className="mt-10 space-y-12 sm:mt-12">
                 {projects.items.map((p) => (
                   <li key={p.name} className="group/item relative grid grid-cols-[10px_1fr] gap-x-6">
                     <span
@@ -292,9 +298,9 @@ export default function Home() {
               <h2 id="background" className={h2}>
                 {background.title}
               </h2>
-              <dl className="mt-12">
+              <dl className="mt-10 sm:mt-12">
                 {background.items.map((b) => (
-                  <div key={b.when} className="grid grid-cols-[7.5rem_1fr] gap-x-6 border-t border-(--pm-hair) py-5 sm:grid-cols-[8.5rem_1fr]">
+                  <div key={b.when} className="grid gap-1.5 border-t border-(--pm-hair) py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-x-6 sm:gap-y-0">
                     <dt className="pt-0.5 text-[0.9375rem] tabular-nums text-(--pm-muted)">{b.when}</dt>
                     <dd className="text-[1.0625rem] leading-[1.55] text-(--pm-text-2)">{b.what}</dd>
                   </div>
@@ -305,8 +311,8 @@ export default function Home() {
         </div>
 
         {/* Contact: the one raised surface on the page. */}
-        <section id="contact" aria-labelledby="contact-title" className={`${wrap} pb-20 lg:pb-28`}>
-          <div className="grid gap-12 rounded-[2rem] bg-(--pm-raised) px-6 py-10 sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:p-16">
+        <section id="contact" aria-labelledby="contact-title" className={`${wrap} pb-16 sm:pb-20 lg:pb-28`}>
+          <div className="grid gap-12 -mx-3 rounded-[1.75rem] bg-(--pm-raised) px-5 py-10 sm:mx-0 sm:rounded-[2rem] sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:p-16">
             <div className="lg:col-span-5">
               <h2 id="contact-title" className={h2}>
                 {contact.title}
@@ -334,7 +340,7 @@ export default function Home() {
             </div>
           </div>
           <nav aria-label="Elsewhere">
-            <ul className="flex flex-wrap items-center gap-x-8 gap-y-6">
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-5 sm:flex sm:flex-wrap sm:items-center sm:gap-y-6">
               {links.map((l) => (
                 <li key={l.name}>
                   <a
