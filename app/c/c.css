@@ -1,0 +1,56 @@
+/* Direction C: Product Matter cousin. Tokens inherit the PM system (Ocean neutrals, one orange). */
+.dir-c {
+  --c-ground: #1c2029;
+  --c-raised: #2b303b;
+  --c-surface: #343d46;
+  --c-text: #eff1f5;
+  --c-text-2: #c0c5ce;
+  --c-muted: #a7adba;
+  --c-faint: #65737e;
+  --c-hair: rgba(239, 241, 245, 0.1);
+  --c-hair-strong: rgba(239, 241, 245, 0.22);
+  --c-orange: #f97316;
+  --c-orange-deep: #ea580c;
+  --c-orange-soft: #fdba74;
+
+  --c-paper: #ffffff;
+  --c-paper-2: #eff1f5;
+  --c-ink: #2b303b;
+  --c-ink-2: #4f5b66;
+  --c-ink-hair: rgba(43, 48, 59, 0.12);
+  --c-orange-ink: #c2410c;
+
+  --c-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: var(--c-font-body), system-ui, sans-serif;
+  background: var(--c-ground);
+  color: var(--c-text);
+}
+
+.dir-c .c-display {
+  font-family: var(--c-font-display), system-ui, sans-serif;
+  font-variation-settings: "opsz" 96, "wdth" 100;
+  font-weight: 600;
+}
+
+.dir-c .c-mask {
+  background-color: currentColor;
+  mask: var(--c-logo) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dir-c .c-draw {
+    transform-origin: left center;
+    animation: c-draw 900ms var(--c-ease) 250ms both;
+  }
+  .dir-c .c-arrive {
+    animation: c-arrive 900ms var(--c-ease) both;
+  }
+}
+
+@keyframes c-draw {
+  from { transform: scaleX(0); }
+}
+@keyframes c-arrive {
+  from { opacity: 0; transform: scale(0.96); }
+}
