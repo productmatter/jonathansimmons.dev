@@ -28,7 +28,7 @@ One server-rendered page of roughly 500 to 700 words, plus two secondary pages. 
 
 Plain declarative sentences, because this is the text answer engines quote. No slogan.
 
-> Jonathan Simmons is a product entrepreneur and the founder of Product Matter, a product studio. He helps software companies put AI to work inside their engineering teams, leads product strategy as a fractional product executive, and builds SALT, an insurtech platform for independent insurance agents.
+> Jonathan Simmons is a product entrepreneur, the founder of Product Matter, a product studio, and a co-founder of SALT, an insurtech platform for independent insurance agents. He helps software companies put AI to work inside their engineering teams and leads product strategy as a fractional chief product officer.
 
 Followed by one line of personality, in first person:
 
@@ -44,7 +44,7 @@ Each block names the problem and who it's for. No feature lists.
 
 ### 3. How I work, four principles, about 140 words
 
-This replaces the motto as a slogan. These are Jonathan's own working principles, written for clients: each states the belief, the default it rejects, and what he does instead. "Products should solve problems" leads, as the root the rest grew from.
+This replaces the motto as a slogan. Product Matter already publishes the studio's philosophy (productmatter.co/philosophy: products should solve problems, design should have purpose, ideas from necessity and collaboration), which is the 2010 motto grown up. The personal site doesn't repeat it; it states how Jonathan personally works and links to the studio philosophy and his writing for depth. Each principle states the belief, the default it rejects, and what he does instead.
 
 1. **Problem before solution.** Most requests arrive as a solution in disguise: a feature, a rewrite, a new tool. I start one step earlier, and I measure the work by problems eliminated, not features shipped.
 2. **Diagnose before you prescribe.** Understand the system and the root cause before changing it, whether the system is a codebase, a process or a P&L.
@@ -55,25 +55,37 @@ An AI-specific fifth, if he wants one: **Delegate the doing, keep the thinking. 
 
 Links to: the longer "How I work" page (secondary page A).
 
-### 4. Selected work, three or four entries, about 150 words
+### 4. Selected work, about 120 words
 
-Format per entry: who (named, or described by industry and stage if confidential), the problem, what he did, the outcome he can stand behind. 40 to 60 words each.
+Only what productmatter.co already publishes (Jonathan's rule: anything on the Product Matter site can be used).
 
-Candidates, all needing Jonathan's confirmation and permission:
-- **SALT** (named, his own): the insurtech platform, what it does for independent agents, and what building it taught him.
-- **A paving contractor's estimating platform** (client, anonymised unless approved).
-- **A client intake / RFI platform** (client, anonymised unless approved).
-- **AI adoption in an engineering team** (if there's an engagement he can describe).
+- **SALT** (lead entry): from an in-house digital form tool to a SaaS platform for the independent insurance agent market. Engagement: fractional CPO, then a Product Matter product team, from January 2019. SALT reports 350+ agency customers, more than $1M in ARR and $3.2M in venture funding. Quote available from Casey Hege, co-founder: "Jonathan bridged the gap between our technical teams, marketing efforts, and sales needs." Links to the case study at productmatter.co/work/salt.
+- **Clients**: a quiet logo row of organisations Product Matter has worked with, as listed on productmatter.co/work: SALT, Anedot, Watchman Monitoring, Hillsong, Gateway Church, TruHerd.
 
-### 5. Building in the open, about 40 words
+### 5. Writing, about 60 words
+
+Jonathan has fourteen bylined posts on the Product Matter blog. Feature three that carry his point of view, linking to productmatter.co (where the canonical copy lives):
+- What You Still Own When AI Does Product Work (2026-07-16)
+- When Building Gets Cheaper, Check What Is Still Expensive (2026-01-15)
+- Why "Starting with the Problem" Isn't What You Think
+
+This is what answer engines cite on topics, and it already exists.
+
+### 6. Building in the open, about 40 words
 
 Specline and Git Treeline, one line each, linked. Strong entity signals and proof he still builds hands-on.
 
-### 6. Background, about 60 words
+### 7. Background, about 60 words
 
-Factual and dated: co-founded Hivemind Labs (2010); lead engineer at Watchman Monitoring; executive director of digital products at Gateway Church; founded Product Matter and SALT. Dates to confirm.
+Factual and dated:
+- 2010: co-founded Hivemind Labs
+- 2010 to 2016: Watchman Monitoring, lead engineer
+- 2016 to 2019: Gateway Church, executive director of digital products
+- 2019 to present: Product Matter, founder; SALT, co-founder and former CEO, built through Product Matter
 
-### 7. Contact, about 50 words plus the form
+Product Matter's About page also says he "founded and sold donation platforms"; worth one line here if he confirms which.
+
+### 8. Contact, about 50 words plus the form
 
 A line on who it's for, so poor fits filter themselves out:
 
@@ -87,9 +99,9 @@ Form fields (no email address shown anywhere):
 
 Behaviour: an automatic confirmation that sets a response-time expectation; Jonathan replies to good fits with his SavvyCal link. Spam: Vercel BotID plus a honeypot field and rate limiting.
 
-### 8. Footer
+### 9. Footer
 
-Logos linking to Product Matter, SALT, Specline, Git Treeline, GitHub and LinkedIn, plus a "last updated" date.
+Logos linking to Product Matter, SALT, Specline, Git Treeline, GitHub and LinkedIn (linkedin.com/in/jonathandsimmons, to verify), plus a "last updated" date.
 
 ## Secondary pages
 
@@ -99,6 +111,19 @@ Logos linking to Product Matter, SALT, Specline, Git Treeline, GitHub and Linked
 Skip: a blog that needs a cadence, testimonials he can't source, pricing, a résumé PDF, a skills list, and personal or family details.
 
 ## SEO and AEO
+
+### Baseline (searched 2026-12-21)
+
+- "Jonathan Simmons" is a crowded name: a well-known actor, a basketball player, and many others.
+- A search for "Jonathan Simmons" together with "Product Matter" returns nothing about him.
+- A search for "Jonathan Simmons product entrepreneur founder" surfaces other people, plus one financial-data listing for a "David Jonathan Simmons", founder and CEO of Salt Insure. That is probably him under a different form of his name, and worth confirming.
+- Conclusion: today he is close to invisible as an entity, and the work is disambiguation. Every source has to say the same distinguishing thing (product entrepreneur, Product Matter, SALT) so engines can tell him apart from the namesakes.
+
+Disambiguation tactics:
+- Use the same descriptor everywhere: "Jonathan Simmons, product entrepreneur and founder of Product Matter".
+- Add `alternateName` in the Person data for the name forms in use (for example "Jonathan D. Simmons", and "David Jonathan Simmons" if that is a legal-name form).
+- Put `sameAs` links to every profile that is his, and make each of those profiles link back here.
+- On productmatter.co, the author and founder data should point to this site as his canonical profile, so the two sites confirm each other.
 
 Evidence-backed:
 - Server-rendered, indexable HTML (Next.js static rendering does this).
@@ -117,11 +142,15 @@ Skipped:
 - llms.txt. Google states it doesn't use AI text files, and large studies found almost no AI systems request them.
 - Keyword-stuffed Q&A blocks and other "GEO" copy tricks.
 
-## What only Jonathan can supply
+## Decided
 
-1. Which work can be named, and the outcomes he'll stand behind.
-2. Whether the four principles (and the AI fifth) are how he wants to be known, in these words or his.
-3. Background dates.
-4. LinkedIn URL.
-5. Permission to check what search engines and AI assistants currently say about him, as a before/after baseline.
-6. Robots policy for AI training crawlers.
+- Selected work: anything published on productmatter.co may be used.
+- Principles: Claude proposes, Jonathan reviews.
+- Dates: Watchman 2010 to 2016, Gateway Church 2016 to 2019, Product Matter 2019 to present, with SALT within it.
+- LinkedIn: likely linkedin.com/in/jonathandsimmons.
+
+## Still open
+
+1. Is "David Jonathan Simmons" (financial listing for Salt Insure) him, and which name forms should the structured data list?
+2. Which donation platforms he founded and sold, if he wants that line.
+3. Robots policy for AI training crawlers (search crawlers are allowed either way).
