@@ -1,14 +1,71 @@
 @import "tailwindcss";
 
 /*
- * Global layer only. Each design direction (app/a, app/b, app/c) owns its tokens as CSS
- * variables scoped to its own wrapper class and uses them through Tailwind's
- * arbitrary-property syntax, e.g. bg-(--a-paper), so directions never collide.
+ * Product Matter tokens (Ocean neutrals, one orange), scoped to the .site wrapper and used
+ * through Tailwind's arbitrary-property syntax, e.g. bg-(--pm-ground).
  */
 
 @layer base {
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
+  }
+
+  .site {
+    --pm-ground: #1c2029;
+    --pm-raised: #2b303b;
+    --pm-surface: #343d46;
+    --pm-text: #eff1f5;
+    --pm-text-2: #c0c5ce;
+    --pm-muted: #a7adba;
+    --pm-faint: #65737e;
+    --pm-hair: rgba(239, 241, 245, 0.1);
+    --pm-hair-strong: rgba(239, 241, 245, 0.22);
+    --pm-orange: #f97316;
+    --pm-orange-deep: #ea580c;
+    --pm-orange-soft: #fdba74;
+    --pm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    font-family: var(--pm-font-body), system-ui, sans-serif;
+    background: var(--pm-ground);
+    color: var(--pm-text);
+  }
+}
+
+@utility font-display {
+  font-family: var(--pm-font-display), system-ui, sans-serif;
+  font-variation-settings: "opsz" 96, "wdth" 100;
+  font-weight: 600;
+}
+
+@utility font-terminal {
+  font-family: var(--pm-font-mono), ui-monospace, monospace;
+}
+
+/* A flat mark recoloured to currentColor. Set --logo to url(...) on the element. */
+@utility logo-mask {
+  background-color: currentColor;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .draw {
+    transform-origin: left center;
+    animation: draw 900ms var(--pm-ease) 250ms both;
+  }
+  .arrive {
+    animation: arrive 900ms var(--pm-ease) both;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
   }
 }

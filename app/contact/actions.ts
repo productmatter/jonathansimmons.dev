@@ -15,6 +15,8 @@ export async function sendNote(_prev: ContactState, formData: FormData): Promise
     name: String(formData.get("name") ?? "").trim(),
     email: String(formData.get("email") ?? "").trim(),
     company: String(formData.get("company") ?? "").trim(),
+    help: String(formData.get("help") ?? "").trim(),
+    timeline: String(formData.get("timeline") ?? "").trim(),
     message: String(formData.get("message") ?? "").trim(),
   };
 
@@ -32,10 +34,12 @@ export async function sendNote(_prev: ContactState, formData: FormData): Promise
     return { status: "error", message: contact.errors.failed, values };
   }
 
-  const subject = `${values.name}${values.company ? ` (${values.company})` : ""} via jonathansimmons.dev`;
+  const subject = `${values.help || "Note"} from ${values.name}${values.company ? ` (${values.company})` : ""}`;
   const text = [
     `From: ${values.name} <${values.email}>`,
-    ...(values.company ? [`Company: ${values.company}`] : []),
+    ...(values.company ? [`Company and role: ${values.company}`] : []),
+    ...(values.help ? [`Help wanted: ${values.help}`] : []),
+    ...(values.timeline ? [`Timeline: ${values.timeline}`] : []),
     "",
     values.message,
   ].join("\n");

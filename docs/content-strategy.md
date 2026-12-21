@@ -149,8 +149,8 @@ Skipped:
 - Dates: Watchman 2010 to 2016, Gateway Church 2016 to 2019, Product Matter 2019 to present, with SALT within it.
 - LinkedIn: likely linkedin.com/in/jonathandsimmons.
 
-## Still open
+## Resolved
 
-1. Is "David Jonathan Simmons" (financial listing for Salt Insure) him, and which name forms should the structured data list?
-2. Which donation platforms he founded and sold, if he wants that line.
-3. Robots policy for AI training crawlers (search crawlers are allowed either way).
+1. "David Jonathan Simmons" is his legal name order (middle name used as first). Both it and "Jonathan D. Simmons" are listed as alternate names in the structured data.
+2. The donation platform: an early GoFundMe competitor, acquired by Anedot. Mentioned unnamed, as "Earlier", in Background.
+3. Robots: all crawlers allowed, AI search and training alike. The goal is for models to know who he is, and nothing on the page needs protecting.
