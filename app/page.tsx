@@ -1,146 +1,187 @@
 import Image from "next/image";
 import { ProblemBrief } from "./problem-brief";
 
-type Role = { company: string; role: string; note?: string; href?: string };
-
-const now: Role[] = [
+const revisions = [
   {
-    company: "SALT",
-    role: "Founder",
-    note: "A custom-branded digital insurance application for independent agents.",
-    href: "https://saltinsure.com",
+    source: "Hivemind Labs, 2010",
+    text: "Products should solve problems, design should have a purpose, and the greatest ideas are born from necessity and collaboration.",
   },
   {
-    company: "Product Matter",
-    role: "Founder",
-    note: "A product studio: strategy, fractional product leadership, and the team to build it.",
-    href: "https://productmatter.co",
+    source: "Product Matter",
+    text: "Products should solve problems. Not create them.",
   },
 ];
 
-const before: Role[] = [
+const current = {
+  source: "Today",
+  text: "Success is measured by problems eliminated, not features shipped.",
+};
+
+const before = [
   { company: "Gateway Church", role: "Executive Director, Digital Products" },
   { company: "Watchman Monitoring", role: "Lead Engineer" },
-  { company: "Hivemind Labs", role: "Co-founder", note: "My first company, started in 2010 with Josh Ferrara." },
+  { company: "Hivemind Labs", role: "Co-founder, 2010" },
 ];
 
 const projects = [
   {
     name: "Specline",
     href: "https://specline.dev",
-    note: "A way of writing product specs that live in the codebase, so an AI agent knows what to build, what is out of scope, and when it is done.",
+    note: "Product specs that live in the codebase, so an AI agent knows what to build, what is out of scope and when it is done.",
   },
   {
     name: "Git Treeline",
     href: "https://git-treeline.dev",
-    note: "Isolated development environments for every git worktree, each with its own ports, database and config.",
+    note: "An isolated development environment for every git worktree: its own ports, database and config.",
   },
 ];
 
-function RoleList({ roles }: { roles: Role[] }) {
-  return (
-    <ul className="roles">
-      {roles.map((r) => (
-        <li key={r.company}>
-          <p className="role-head">
-            {r.href ? <a href={r.href}>{r.company}</a> : r.company}
-            <span className="role-title">{r.role}</span>
-          </p>
-          {r.note && <p className="role-note">{r.note}</p>}
-        </li>
-      ))}
-    </ul>
-  );
-}
+const gutter = "px-5 sm:px-10 lg:px-18";
+const twoCol = "grid gap-x-14 md:grid-cols-[11rem_minmax(0,1fr)]";
+const companyName = "wide inline-block text-[clamp(2rem,4.6vw,4rem)] leading-[1.05] font-extrabold tracking-tight no-underline hover:text-blue";
 
 export default function Home() {
   return (
-    <main>
-      <header className="masthead">
-        <Image src="/jonathan.jpg" alt="Jonathan Simmons" width={72} height={72} priority className="portrait" />
-        <div>
-          <p className="name">Jonathan Simmons</p>
-          <p className="byline">Founder of SALT and Product Matter</p>
+    <div className="bg-paper font-sans text-[1.0625rem] leading-normal text-ink antialiased">
+      <header className={`flex min-h-[min(100svh,60rem)] flex-col justify-between gap-16 bg-blue pt-5 pb-12 text-white sm:pt-8 sm:pb-20 ${gutter}`}>
+        <div className="flex items-center justify-between gap-4 font-semibold">
+          <div className="flex items-center gap-3">
+            <Image src="/jonathan.jpg" alt="" width={56} height={56} priority className="size-11 rounded-full object-cover" />
+            <p>Jonathan Simmons</p>
+          </div>
+          <a href="https://productmatter.co" className="hidden text-blue-soft no-underline hover:text-white sm:block">
+            Founder, Product Matter
+          </a>
         </div>
-      </header>
 
-      <section className="hero" aria-labelledby="statement">
-        <h1 id="statement">
-          I find the real problem, then build what eliminates it.
-        </h1>
-        <p className="lede">
-          I have spent fifteen years building and running software companies. Today I run SALT and Product Matter, and
-          most of my work is putting AI to work inside engineering teams, or building custom software where nothing off
-          the shelf fits.
-        </p>
-      </section>
+        <h1 className="sr-only">Jonathan Simmons. {current.text}</h1>
 
-      <section className="row" aria-labelledby="how">
-        <h2 id="how">How I work</h2>
-        <div className="prose">
-          <p>
-            Requests usually arrive as solutions: a feature, a rewrite, a new tool. I start one step earlier. I inspect
-            the system, find what is actually broken and who it hurts, and lay out what it will take to build the fix and
-            keep it running.
-          </p>
-          <p>
-            I measure the work by problems eliminated, not features shipped. That means cutting a lot of scope, and doing
-            whatever survives the cut properly.
-          </p>
-          <p>
-            With AI, that means finding where agents and models genuinely change how a team builds and ships, and setting
-            them up so their work can be trusted, rather than adding them where they only demo well.
-          </p>
-        </div>
-      </section>
-
-      <section className="row" aria-labelledby="work">
-        <h2 id="work">Where I have done it</h2>
-        <div>
-          <h3 className="group">Now</h3>
-          <RoleList roles={now} />
-          <h3 className="group">Before</h3>
-          <RoleList roles={before} />
-        </div>
-      </section>
-
-      <section className="row" aria-labelledby="open">
-        <h2 id="open">Building in the open</h2>
-        <ul className="roles">
-          {projects.map((p) => (
-            <li key={p.name}>
-              <p className="role-head">
-                <a href={p.href}>{p.name}</a>
+        <ol className="grid gap-6 md:gap-10" aria-label="How my working motto has changed">
+          {revisions.map((r, i) => (
+            <li key={r.source} className={`${twoCol} items-baseline gap-y-1`}>
+              <span className="text-[0.9375rem] font-medium text-blue-soft">{r.source}</span>
+              <p className="max-w-[40ch] text-[clamp(1.25rem,2.4vw,2rem)] leading-tight font-medium text-blue-soft">
+                <del
+                  className="strike-mark motion-safe:animate-strike"
+                  style={{ animationDelay: `${0.5 + i * 0.75}s` }}
+                >
+                  {r.text}
+                </del>
               </p>
-              <p className="role-note">{p.note}</p>
             </li>
           ))}
-        </ul>
-      </section>
+          <li className={`${twoCol} items-baseline gap-y-1`}>
+            <span className="text-[0.9375rem] font-medium">{current.source}</span>
+            <p className="wide max-w-[17ch] text-[clamp(2.375rem,5.8vw,5.75rem)] leading-[0.98] font-extrabold tracking-[-0.03em] text-balance motion-safe:animate-arrive">
+              {current.text}
+            </p>
+          </li>
+        </ol>
+      </header>
 
-      <section className="row" aria-labelledby="life">
-        <h2 id="life">Off the clock</h2>
-        <div className="prose">
-          <p>I am a husband and a father, and our family homeschools.</p>
-        </div>
-      </section>
-
-      <section className="row contact" aria-labelledby="contact">
-        <div>
-          <h2 id="contact">Bring me a problem</h2>
-          <p className="contact-intro">
-            A clear description of the problem is the most useful thing you can send. These are the questions I would
-            ask first.
+      <main className={gutter}>
+        <section aria-label="About" className="max-w-[58rem] py-16 text-[clamp(1.5rem,2.8vw,2.375rem)] leading-[1.22] font-medium tracking-[-0.01em] sm:py-32">
+          <p>
+            I run{" "}
+            <a href="https://productmatter.co" className="text-blue underline decoration-2 underline-offset-[0.18em]">
+              Product Matter
+            </a>
+            , a product studio. Through it I own and build{" "}
+            <a href="https://saltinsure.com" className="text-blue underline decoration-2 underline-offset-[0.18em]">
+              SALT
+            </a>
+            , an insurtech product for independent insurance agents.
           </p>
-        </div>
-        <ProblemBrief />
-      </section>
+          <p className="mt-[1em] text-muted">
+            My best work happens before anything gets built: inspecting a problem until it is actually understood, then
+            laying out what it takes to build the solution and keep it running. Lately that means deploying AI across
+            engineering teams, and custom software where nothing off the shelf fits.
+          </p>
+        </section>
 
-      <footer className="footer">
-        <a href="https://github.com/jonathansimmons">GitHub</a>
-        <a href="https://productmatter.co">Product Matter</a>
-        <a href="https://saltinsure.com">SALT</a>
-      </footer>
-    </main>
+        <Block id="work" title="Work">
+          <div>
+            <a href="https://productmatter.co" className={companyName}>
+              Product Matter
+            </a>
+            <p className="mt-2 max-w-xl text-lg text-muted">
+              Founder. Product strategy, fractional product leadership, and the team to build it.
+            </p>
+            <div className="mt-8 ml-4 border-l-[3px] border-mark pl-4 sm:ml-12 sm:pl-6">
+              <a href="https://saltinsure.com" className={`${companyName} text-[clamp(1.625rem,3.2vw,2.75rem)]`}>
+                SALT
+              </a>
+              <p className="mt-2 max-w-xl text-lg text-muted">
+                Built and owned by Product Matter. A custom-branded digital insurance application for independent agents.
+              </p>
+            </div>
+          </div>
+          <ul className="mt-12 grid gap-2 text-lg" aria-label="Before">
+            {before.map((b) => (
+              <li key={b.company} className="flex flex-wrap gap-x-3">
+                <span className="font-bold">{b.company}</span>
+                <span className="text-muted">{b.role}</span>
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="open" title="Open source">
+          <ul className="grid gap-x-14 gap-y-10 sm:grid-cols-2">
+            {projects.map((p) => (
+              <li key={p.name}>
+                <a href={p.href} className={companyName}>
+                  {p.name}
+                </a>
+                <p className="mt-2 max-w-xl text-lg text-muted">{p.note}</p>
+              </li>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="life" title="Off the clock">
+          <p className="text-[clamp(1.25rem,2vw,1.625rem)] leading-snug font-medium">
+            Husband, father, and part of a family that homeschools.
+          </p>
+        </Block>
+      </main>
+
+      <section aria-labelledby="contact" className={`mt-8 bg-blue pt-16 pb-8 text-white sm:mt-16 sm:pt-26 ${gutter}`}>
+        <div className="grid gap-x-24 gap-y-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,44rem)]">
+          <div>
+            <h2 id="contact" className="wide text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] font-extrabold tracking-[-0.03em] text-balance">
+              Bring me a problem
+            </h2>
+            <p className="mt-5 text-lg text-blue-soft">
+              A clear description of the problem is the most useful thing you can send. These are the questions I would
+              ask first.
+            </p>
+          </div>
+          <ProblemBrief />
+        </div>
+        <footer className="mt-16 flex flex-wrap gap-x-7 gap-y-2 border-t border-blue-line pt-6 text-[0.9375rem] font-semibold sm:mt-24">
+          <a href="https://github.com/jonathansimmons" className="underline decoration-2 underline-offset-[0.18em]">
+            GitHub
+          </a>
+          <a href="https://productmatter.co" className="underline decoration-2 underline-offset-[0.18em]">
+            Product Matter
+          </a>
+          <a href="https://saltinsure.com" className="underline decoration-2 underline-offset-[0.18em]">
+            SALT
+          </a>
+        </footer>
+      </section>
+    </div>
+  );
+}
+
+function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className={`${twoCol} border-t-[3px] border-ink py-10 sm:py-16`}>
+      <h2 id={id} className="mb-4 text-[0.9375rem] leading-normal font-semibold text-blue md:mb-0 md:leading-[2.4]">
+        {title}
+      </h2>
+      <div>{children}</div>
+    </section>
   );
 }

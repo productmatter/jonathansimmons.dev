@@ -1,304 +1,66 @@
-:root {
-  --paper: #e9ede9;
-  --sheet: #f7f8f6;
-  --ink: #17211d;
-  --muted: #55625c;
-  --rule: #c3ccc6;
-  --accent: #1f44b8;
-  --line: 1.75rem;
-  --sans: var(--font-sans), system-ui, sans-serif;
-  --serif: var(--font-serif), Georgia, serif;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --color-blue: #2121c4;
+  --color-blue-soft: #a9a9f2;
+  --color-blue-line: #5a5ae0;
+  --color-paper: #f4f4f8;
+  --color-ink: #0e0e2c;
+  --color-muted: #55557a;
+  --color-mark: #ff4d3d;
+
+  --animate-strike: strike 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-arrive: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 2s both;
+
+  @keyframes strike {
+    from {
+      background-size: 0% 0.11em;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(0.25em);
+    }
+  }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* A proofreader's strike line that can be drawn on across wrapped lines. */
+@utility strike-mark {
+  text-decoration: none;
+  background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat 0 58% / 100% 0.11em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-html {
-  background: var(--paper);
-  color: var(--ink);
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-}
-
-a {
-  color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-h1,
-h2,
-h3,
-p,
-ul {
-  margin: 0;
-}
-
-main {
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) 3rem;
-}
-
-/* Masthead */
-
-.masthead {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.portrait {
-  border-radius: 50%;
-  width: 3.5rem;
-  height: 3.5rem;
-  object-fit: cover;
-}
-
-.name {
-  font-weight: 600;
-  font-size: 1.0625rem;
-}
-
-.byline {
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-/* Hero */
-
-.hero {
-  padding: clamp(4rem, 12vw, 9rem) 0 clamp(3.5rem, 9vw, 7rem);
-  border-bottom: 1px solid var(--rule);
-}
-
-.hero h1 {
-  font-size: clamp(2.375rem, 6.4vw, 5.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-  max-width: 17ch;
-  text-wrap: balance;
-}
-
-.lede {
-  margin-top: clamp(1.75rem, 4vw, 2.75rem);
-  max-width: 36rem;
-  font-family: var(--serif);
-  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
-  line-height: 1.55;
-}
-
-/* Sections */
-
-.row {
-  display: grid;
-  grid-template-columns: minmax(10rem, 15rem) minmax(0, 38rem);
-  column-gap: clamp(2rem, 6vw, 5rem);
-  padding: clamp(2.5rem, 6vw, 4rem) 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.row h2 {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.prose {
-  font-family: var(--serif);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-}
-
-.prose p + p {
-  margin-top: 1em;
-}
-
-.group {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--muted);
-  margin-bottom: 0.75rem;
-  line-height: 1.6;
-}
-
-.group:not(:first-child) {
-  margin-top: 2.25rem;
-}
-
-.roles {
-  list-style: none;
-  padding: 0;
-}
-
-.roles li + li {
-  margin-top: 1.25rem;
-}
-
-.role-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.75rem;
-  font-weight: 600;
-  font-size: 1.125rem;
-}
-
-.role-title {
-  font-weight: 400;
-  color: var(--muted);
-  font-size: 1rem;
-}
-
-.role-note {
-  margin-top: 0.25rem;
-  font-family: var(--serif);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  max-width: 34rem;
-}
-
-/* Problem brief */
-
-.contact {
-  border-bottom: 0;
-}
-
-.contact-intro {
-  margin-top: 0.75rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  max-width: 15rem;
-}
-
-.brief {
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  box-shadow: 0 1px 0 var(--rule), 0 18px 40px -28px rgba(23, 33, 29, 0.45);
-}
-
-.brief-field + .brief-field {
-  margin-top: 1.75rem;
-}
-
-.brief label {
-  display: block;
-  font-weight: 600;
-  font-size: 1.0625rem;
-}
-
-.brief-hint {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  margin-top: 0.125rem;
-}
-
-.brief textarea,
-.brief input {
-  display: block;
-  width: 100%;
-  margin-top: 0.5rem;
-  border: 0;
-  border-radius: 0;
-  padding: 0 0.125rem;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.125rem;
-  line-height: var(--line);
-  background-color: transparent;
-  background-image: linear-gradient(to bottom, transparent calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px));
-  background-size: 100% var(--line);
+/* Ruled-paper lines for the problem brief fields. */
+@utility ruled {
+  --rule: var(--color-blue-line);
+  line-height: 1.875rem;
+  background-image: linear-gradient(to bottom, transparent calc(1.875rem - 1px), var(--rule) calc(1.875rem - 1px));
+  background-size: 100% 1.875rem;
   background-attachment: local;
-  resize: vertical;
-}
 
-.brief input {
-  height: var(--line);
-}
-
-.brief textarea:focus-visible,
-.brief input:focus-visible {
-  outline: none;
-  background-image: linear-gradient(to bottom, transparent calc(var(--line) - 2px), var(--accent) calc(var(--line) - 2px));
-}
-
-.brief-name {
-  max-width: 20rem;
-}
-
-.brief-actions {
-  margin-top: 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
-}
-
-.brief button {
-  font: inherit;
-  font-weight: 600;
-  color: var(--sheet);
-  background: var(--accent);
-  border: 0;
-  border-radius: 3px;
-  padding: 0.75rem 1.25rem;
-  cursor: pointer;
-}
-
-.brief button:disabled {
-  background: var(--rule);
-  color: var(--muted);
-  cursor: not-allowed;
-}
-
-.brief-note {
-  flex: 1 1 16rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-/* Footer */
-
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-}
-
-@media (max-width: 46rem) {
-  .row {
-    grid-template-columns: 1fr;
-    row-gap: 1.25rem;
-  }
-
-  .contact-intro {
-    max-width: none;
+  &:focus-visible {
+    --rule: white;
+    outline: none;
   }
 }
 
+@utility wide {
+  font-variation-settings: "wdth" 110;
+}
+
+@layer base {
+  html {
+    background: var(--color-blue);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-mark);
+    outline-offset: 3px;
+  }
+}

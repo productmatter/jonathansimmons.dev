@@ -1,22 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  style: ["normal", "italic"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 const description =
-  "Product entrepreneur and founder of SALT and Product Matter. I find the real problem in a software product, then build what eliminates it.";
+  "Founder of Product Matter, and of SALT, the insurtech product we build. I find the real problem in a software product, then build what eliminates it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jonathansimmons.dev"),
@@ -32,12 +26,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E9EDE9",
+  themeColor: "#2121c4",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body>{children}</body>
     </html>
   );
