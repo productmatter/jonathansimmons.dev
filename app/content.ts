@@ -133,8 +133,10 @@ export const background = {
     { when: "2019 to now", what: "Founder, Product Matter. Co-founder and former CEO of SALT, built through Product Matter." },
     { when: "2016 to 2019", what: "Executive Director of Digital Products, Gateway Church." },
     { when: "2010 to 2016", what: "Lead Engineer, Watchman Monitoring." },
-    { when: "2010", what: "Co-founded Hivemind Labs." },
-    { when: "Earlier", what: "Founded an early crowdfunding platform, a GoFundMe competitor later acquired by Anedot." },
+    {
+      when: "2010",
+      what: "Co-founded Hivemind Labs, where we built an early crowdfunding platform, a GoFundMe competitor later acquired by Anedot.",
+    },
   ],
 };
 

@@ -152,5 +152,5 @@ Skipped:
 ## Resolved
 
 1. "David Jonathan Simmons" is his legal name order (middle name used as first). Both it and "Jonathan D. Simmons" are listed as alternate names in the structured data.
-2. The donation platform: an early GoFundMe competitor, acquired by Anedot. Mentioned unnamed, as "Earlier", in Background.
+2. The donation platform: an early GoFundMe competitor, acquired by Anedot. Built during the Hivemind Labs years; mentioned unnamed on the 2010 Hivemind line in Background.
 3. Robots: all crawlers allowed, AI search and training alike. The goal is for models to know who he is, and nothing on the page needs protecting.
