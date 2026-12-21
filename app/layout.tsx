@@ -1,16 +1,8 @@
-import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import type { Metadata } from "next";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
 const description =
-  "Founder of Product Matter, and of SALT, the insurtech product we build. I find the real problem in a software product, then build what eliminates it.";
+  "Jonathan Simmons runs Product Matter, a product studio, and builds SALT through it. Products should solve problems. The hard part is finding the real one.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jonathansimmons.dev"),
@@ -22,17 +14,12 @@ export const metadata: Metadata = {
     url: "https://jonathansimmons.dev",
     images: [{ url: "/jonathan.jpg", width: 3000, height: 3000 }],
   },
-  twitter: { card: "summary" },
-};
-
-export const viewport: Viewport = {
-  themeColor: "#2121c4",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
-      <body>{children}</body>
+    <html lang="en">
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

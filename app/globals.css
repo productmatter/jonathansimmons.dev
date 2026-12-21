@@ -1,66 +1,14 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-
-  --color-blue: #2121c4;
-  --color-blue-soft: #a9a9f2;
-  --color-blue-line: #5a5ae0;
-  --color-paper: #f4f4f8;
-  --color-ink: #0e0e2c;
-  --color-muted: #55557a;
-  --color-mark: #ff4d3d;
-
-  --animate-strike: strike 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
-  --animate-arrive: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 2s both;
-
-  @keyframes strike {
-    from {
-      background-size: 0% 0.11em;
-    }
-  }
-
-  @keyframes arrive {
-    from {
-      opacity: 0;
-      transform: translateY(0.25em);
-    }
-  }
-}
-
-/* A proofreader's strike line that can be drawn on across wrapped lines. */
-@utility strike-mark {
-  text-decoration: none;
-  background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat 0 58% / 100% 0.11em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* Ruled-paper lines for the problem brief fields. */
-@utility ruled {
-  --rule: var(--color-blue-line);
-  line-height: 1.875rem;
-  background-image: linear-gradient(to bottom, transparent calc(1.875rem - 1px), var(--rule) calc(1.875rem - 1px));
-  background-size: 100% 1.875rem;
-  background-attachment: local;
-
-  &:focus-visible {
-    --rule: white;
-    outline: none;
-  }
-}
-
-@utility wide {
-  font-variation-settings: "wdth" 110;
-}
+/*
+ * Global layer only. Each design direction (app/a, app/b, app/c) owns its tokens as CSS
+ * variables scoped to its own wrapper class and uses them through Tailwind's
+ * arbitrary-property syntax, e.g. bg-(--a-paper), so directions never collide.
+ */
 
 @layer base {
-  html {
-    background: var(--color-blue);
-  }
-
   :focus-visible {
-    outline: 3px solid var(--color-mark);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
   }
 }
