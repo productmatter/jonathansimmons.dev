@@ -101,7 +101,7 @@ Behaviour: an automatic confirmation that sets a response-time expectation; Jona
 
 ### 9. Footer
 
-Logos linking to Product Matter, SALT, Specline, Git Treeline, GitHub and LinkedIn (linkedin.com/in/jonathandsimmons, to verify), plus a "last updated" date.
+Logos linking to Product Matter, SALT, Specline, Git Treeline, GitHub and LinkedIn (linkedin.com/in/jonathandsimmons, to verify), plus "© {year} Jonathan Simmons. All rights reserved." The modified date stays in the structured data and sitemap only.
 
 ## Secondary pages
 

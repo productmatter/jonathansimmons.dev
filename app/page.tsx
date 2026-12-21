@@ -9,7 +9,6 @@ import {
   principles,
   projects,
   services,
-  updated,
   work,
   writing,
 } from "./content";
@@ -330,7 +329,7 @@ export default function Home() {
             <div>
               <p className="font-display text-lg tracking-[-0.01em]">{person.name}</p>
               <p className="text-sm text-(--pm-muted)">
-                Updated <time dateTime={updated}>{readableDate(updated)}</time>
+                © {new Date().getFullYear()} {person.name}. All rights reserved.
               </p>
             </div>
           </div>
