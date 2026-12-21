@@ -206,16 +206,6 @@ export default function Home() {
                   ))}
                 </dl>
                 <p className="mt-3 text-[0.8125rem] text-(--pm-faint)">{featured.resultsSource}</p>
-
-                <figure className="mt-12 grid grid-cols-[10px_1fr] gap-x-6">
-                  <Node className="mt-[0.7rem]" />
-                  <div>
-                    <blockquote className="font-display text-[clamp(1.375rem,2.1vw,1.75rem)] leading-[1.35] tracking-[-0.015em] font-medium [font-variation-settings:'opsz'_32,'wdth'_100]">
-                      <p>{featured.quote.text}</p>
-                    </blockquote>
-                    <figcaption className="mt-5 text-[0.9375rem] text-(--pm-muted)">{featured.quote.by}</figcaption>
-                  </div>
-                </figure>
               </div>
             </article>
 

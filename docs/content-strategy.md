@@ -59,7 +59,7 @@ Links to: the longer "How I work" page (secondary page A).
 
 Only what productmatter.co already publishes (Jonathan's rule: anything on the Product Matter site can be used).
 
-- **SALT** (lead entry): from an in-house digital form tool to a SaaS platform for the independent insurance agent market. Engagement: fractional CPO, then a Product Matter product team, from January 2019. SALT reports 350+ agency customers, more than $1M in ARR and $3.2M in venture funding. Quote available from Casey Hege, co-founder: "Jonathan bridged the gap between our technical teams, marketing efforts, and sales needs." Links to the case study at productmatter.co/work/salt.
+- **SALT** (lead entry): from an in-house digital form tool to a SaaS platform for the independent insurance agent market. Engagement: fractional CPO, then a Product Matter product team, from January 2019. SALT reports 350+ agency customers, more than $1M in ARR and $3.2M in venture funding. Links to the case study at productmatter.co/work/salt.
 - **Clients**: a quiet logo row of organisations Product Matter has worked with, as listed on productmatter.co/work: SALT, Anedot, Watchman Monitoring, Hillsong, Gateway Church, TruHerd.
 
 ### 5. Writing, about 60 words
@@ -144,7 +144,7 @@ Skipped:
 
 ## Decided
 
-- Selected work: anything published on productmatter.co may be used.
+- Selected work: anything published on productmatter.co may be used, except the Casey Hege testimonial, which is not genuine (Casey is not a SALT co-founder and didn't make the statement). The SALT figures and Jonathan's SALT title still need his confirmation.
 - Principles: Claude proposes, Jonathan reviews.
 - Dates: Watchman 2010 to 2016, Gateway Church 2016 to 2019, Product Matter 2019 to present, with SALT within it.
 - LinkedIn: likely linkedin.com/in/jonathandsimmons.

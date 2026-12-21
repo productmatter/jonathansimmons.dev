@@ -73,10 +73,6 @@ export const work = {
       { value: "$3.2M", label: "venture funding raised" },
     ],
     resultsSource: "As reported by SALT",
-    quote: {
-      text: "Jonathan bridged the gap between our technical teams, marketing efforts, and sales needs. He helped us see that SALT could be more than an in-house tool: it could serve the entire independent agent market.",
-      by: "Casey Hege, co-founder, SALT",
-    },
     cta: "Read the SALT case study",
   },
   clientsLabel: "Also worked with",
