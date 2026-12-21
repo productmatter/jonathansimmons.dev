@@ -77,11 +77,11 @@ export const work = {
   },
   clientsLabel: "Also worked with",
   clients: [
-    { name: "Anedot", logo: "/clients/anedot.svg" },
-    { name: "Watchman Monitoring", logo: "/clients/watchman-monitoring.png" },
-    { name: "Hillsong", logo: "/clients/hillsong.svg" },
-    { name: "Gateway Church", logo: "/clients/gateway-church.svg" },
     { name: "TruHerd", logo: "/clients/truherd.svg" },
+    { name: "Gateway Church", logo: "/clients/gateway-church.svg" },
+    { name: "Hillsong", logo: "/clients/hillsong.svg" },
+    { name: "Watchman Monitoring", logo: "/clients/watchman-monitoring.png" },
+    { name: "Anedot", logo: "/clients/anedot.svg" },
   ],
 };
 
