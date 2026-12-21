@@ -1,0 +1,80 @@
+/* Direction A: Engineer's pad. Tokens only, plus the few patterns utilities can't draw. */
+
+.dir-a {
+  /* Paper and the ink printed on it */
+  --a-paper: #e5eed6;
+  --a-paper-deep: #d9e5c6;
+  --a-grid: #c9dcb4;
+  --a-grid-major: #a5c590;
+  --a-print: #2e6a3a;
+
+  /* What gets written on it */
+  --a-graphite: #33383b;
+  --a-graphite-soft: #555c5f;
+  --a-red: #b3261e;
+
+  /* One grid square. Every line-height, gap and height is a multiple of it. */
+  --a-u: 1.5rem;
+  --a-major: calc(var(--a-u) * 5);
+}
+
+/* Computation paper: fine square grid, heavier line every fifth square, centred on the page so a
+   centred container's edges land on grid lines. */
+.a-paper {
+  background-color: var(--a-paper);
+  background-image:
+    linear-gradient(var(--a-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--a-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--a-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--a-grid) 1px, transparent 1px);
+  background-size:
+    var(--a-major) var(--a-major),
+    var(--a-major) var(--a-major),
+    var(--a-u) var(--a-u),
+    var(--a-u) var(--a-u);
+  background-position:
+    0 0,
+    calc(50% + var(--a-major) / 2) 0,
+    0 0,
+    calc(50% + var(--a-u) / 2) 0;
+}
+
+/* Container whose width is always a whole number of squares (even, so it stays centred on a line). */
+.a-sheet {
+  width: calc(100% - var(--a-u) * 2);
+  width: round(down, 100% - var(--a-u) * 2, var(--a-u) * 2);
+  max-width: calc(var(--a-u) * 50);
+  margin-inline: auto;
+}
+
+/* Rules drawn as inset shadows so they never add height and push text off the grid. */
+.a-rule-b { box-shadow: inset 0 -1.5px 0 var(--a-print); }
+.a-rule-t { box-shadow: inset 0 1.5px 0 var(--a-print); }
+
+/* Perforation between the page and its design-system sheet. */
+.a-perf {
+  background-image: radial-gradient(circle, var(--a-paper) 0 4px, transparent 4.5px);
+  background-size: 1.5rem 1.5rem;
+  background-position: center;
+  background-repeat: repeat-x;
+}
+
+/* The one orchestrated moment: the total's double underline is ruled, then ticked. */
+.a-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a-draw 700ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.a-rule-draw {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: a-rule 700ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+@keyframes a-rule { to { transform: scaleX(1); } }
+.a-draw-2 { animation-delay: 220ms; }
+.a-draw-3 { animation-delay: 900ms; animation-duration: 380ms; }
+@keyframes a-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .a-draw { animation: none; stroke-dashoffset: 0; }
+  .a-rule-draw { animation: none; transform: none; }
+}
