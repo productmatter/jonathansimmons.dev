@@ -1,49 +1,44 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Geist_Mono, Inter_Tight } from "next/font/google";
 import { person, siteUrl } from "./content";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
+const display = Inter_Tight({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  variable: "--pm-font-display",
+  weight: ["400", "500", "600", "700"],
+  variable: "--js-font-display",
   display: "swap",
 });
 
-const body = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--pm-font-body",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
+const mono = Geist_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--pm-font-mono",
+  variable: "--js-font-mono",
   display: "swap",
 });
 
-const title = "Jonathan Simmons, founder of Product Matter";
+const title = "Jonathan Simmons, founder of Product Matter and CEO of SALT";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
-  description: person.statement,
+  description: person.summary,
   alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
+    firstName: "Jonathan",
+    lastName: "Simmons",
     title,
-    description: person.statement,
+    description: person.summary,
     url: siteUrl,
-    images: [{ url: person.portrait, width: 3000, height: 3000, alt: person.name }],
+    images: [{ url: person.portrait, width: 1800, height: 1800, alt: person.name }],
   },
-  twitter: { card: "summary", title, description: person.statement },
+  twitter: { card: "summary_large_image", title, description: person.summary },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body className="site antialiased">{children}</body>
     </html>
   );

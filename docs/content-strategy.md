@@ -81,7 +81,7 @@ Factual and dated:
 - 2010: co-founded Hivemind Labs
 - 2010 to 2016: Watchman Monitoring, lead engineer
 - 2016 to 2019: Gateway Church, executive director of digital products
-- 2019 to present: Product Matter, founder; SALT, co-founder and former CEO, built through Product Matter
+- 2019 to present: Product Matter, founder; SALT, co-founder and CEO, built through Product Matter
 
 Product Matter's About page also says he "founded and sold donation platforms"; worth one line here if he confirms which.
 

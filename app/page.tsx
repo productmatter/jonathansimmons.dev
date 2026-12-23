@@ -8,25 +8,35 @@ import {
   person,
   principles,
   projects,
+  record,
   services,
+  updated,
   work,
   writing,
 } from "./content";
 import { StructuredData } from "./structured-data";
 
-const wrap = "mx-auto w-full max-w-[75rem] px-6 sm:px-10";
-const h2 = "font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.05] tracking-[-0.025em] text-balance";
-const link =
-  "rounded-[2px] underline decoration-(--pm-orange) decoration-2 underline-offset-[0.3em] transition-colors duration-150 hover:text-(--pm-orange-soft) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--pm-orange)";
-const quietLink =
-  "rounded-[2px] underline decoration-transparent decoration-2 underline-offset-[0.2em] transition-colors duration-150 hover:decoration-(--pm-orange) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--pm-orange)";
+const section = "px-pad py-[clamp(5rem,10vw,9.5rem)]";
+const label = "label-mono flex items-center gap-3.5 text-(--js-muted) before:block before:h-px before:w-9 before:bg-current";
+const bigH2 = "text-[clamp(2.5rem,5.6vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.055em]";
+const textLink =
+  "rounded-[2px] underline decoration-(--js-red) decoration-1 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-2";
 
-const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 const readableDate = (iso: string) => dateFormat.format(new Date(`${iso}T00:00:00Z`));
 const host = (href: string) => href.replace(/^https?:\/\//, "");
 
-function Node({ className = "" }: { className?: string }) {
-  return <span aria-hidden className={`block size-2.5 shrink-0 rounded-full bg-(--pm-orange) ${className}`} />;
+// Profiles that are his, marked rel="me" so engines and other sites can verify the link.
+const ownProfiles = new Set(["GitHub", "LinkedIn", "Product Matter"]);
+
+function Marked({ before, mark, after }: { before: string; mark: string; after: string }) {
+  return (
+    <>
+      {before}
+      <span className="mark-red">{mark}</span>
+      {after}
+    </>
+  );
 }
 
 function Mark({ src, className = "", style }: { src: string; className?: string; style?: CSSProperties }) {
@@ -51,26 +61,27 @@ function ClientLogo({ name, logo }: { name: string; logo: string }) {
   const height = Math.round(Math.sqrt(clientArea / ratio));
   const size = { height, width: Math.round(height * ratio) };
   // The Watchman mark is a raster with a light lighthouse inside the circle; masking it would flatten
-  // the circle to a blob, so it's inverted to grey instead, which keeps the lighthouse readable.
+  // the circle to a blob, so it stays an image, greyed to match the recoloured marks.
   if (logo.endsWith(".png")) {
-    return (
-      <Image
-        src={logo}
-        alt={name}
-        {...size}
-        className="shrink-0 opacity-75 [filter:grayscale(1)_invert(1)_brightness(1.05)]"
-      />
-    );
+    return <Image src={logo} alt={name} {...size} className="shrink-0 opacity-70 grayscale" />;
   }
   return (
-    <span role="img" aria-label={name} className="block text-(--pm-muted)">
+    <span role="img" aria-label={name} className="block text-(--js-ink) opacity-65">
       <Mark src={logo} style={size} />
     </span>
   );
 }
 
-// Marks drawn as a filled tile with their own lettering keep their artwork; flat marks are recoloured.
-const boxedMarks = new Set(["/logos/git-treeline.svg"]);
+function Cta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <a
+      href="#contact"
+      className={`label-mono inline-flex items-center gap-2.5 rounded-full bg-(--js-red) px-5 py-3 text-white transition-colors duration-150 hover:bg-(--js-red-deep) ${className}`}
+    >
+      {children}
+    </a>
+  );
+}
 
 export default function Home() {
   const { featured } = work;
@@ -78,102 +89,140 @@ export default function Home() {
   return (
     <>
       <StructuredData />
-      <main className="overflow-x-clip">
-        {/* Hero: he is the node the line runs into. */}
-        <section aria-labelledby="hero-name" className="relative flex flex-col pb-16 lg:min-h-[min(100svh,56rem)] lg:pb-24">
-          <div className={`${wrap} relative z-10 flex justify-end pt-8`}>
-            <a href="#contact" className={`${link} text-[0.9375rem] text-(--pm-text-2)`}>
-              {contact.title}
-            </a>
+      <a href="#main" className="label-mono absolute -left-[999px] z-50 bg-(--js-paper) px-3 py-2 focus:top-3 focus:left-3">
+        Skip to content
+      </a>
+
+      <header className="px-pad flex items-center justify-between gap-6 bg-(--js-field) py-5 text-(--js-on-field)">
+        <a href="/" className="flex items-center gap-3 text-base font-semibold tracking-[-0.02em]">
+          <Image src={person.avatar} alt="" width={36} height={36} className="size-9 rounded-full bg-[#f3f3f3]" />
+          {person.name}
+        </a>
+        <nav aria-label="Primary" className="label-mono hidden md:block">
+          <ul className="flex gap-7">
+            {[
+              ["Practice", "#practice"],
+              ["Work", "#work"],
+              ["Writing", "#writing"],
+              ["Background", "#background"],
+            ].map(([name, href]) => (
+              <li key={href}>
+                <a href={href} className="opacity-80 transition-opacity duration-150 hover:opacity-100">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Cta>
+          <span className="sm:hidden">Contact →</span>
+          <span className="max-sm:hidden">{contact.title} →</span>
+        </Cta>
+      </header>
+
+      <main id="main" className="overflow-x-clip">
+        {/* Hero: the name is the entity; the headline is how he works. */}
+        <section aria-labelledby="name" className="px-pad bg-(--js-field) pt-[clamp(1.5rem,4vw,3.5rem)] text-(--js-on-field)">
+          <p className="label-mono opacity-75">{person.jobTitles.join(" · ")}</p>
+          <h1
+            id="name"
+            className="mt-4 -ml-[0.05em] text-[19.5vw] leading-[0.82] font-bold tracking-[-0.065em] md:text-[11.9vw] md:leading-[0.8] md:whitespace-nowrap"
+          >
+            {person.name}
+          </h1>
+          <p className="mt-[clamp(1.75rem,3.4vw,3.25rem)] max-w-[17em] text-[clamp(1.875rem,4.3vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.045em] text-balance">
+            <Marked {...person.headline} />
+          </p>
+          <figure className="relative mt-[clamp(2.25rem,4.5vw,4rem)] aspect-[4/5] overflow-hidden md:aspect-[16/7]">
+            <Image
+              src={person.portrait}
+              alt={`${person.name}, smiling, in a cream hoodie and a red plaid cap, against a concrete wall`}
+              fill
+              priority
+              sizes="(min-width: 768px) 94vw, 100vw"
+              className="object-cover object-[50%_32%]"
+            />
+          </figure>
+        </section>
+
+        {/* Currently / previously: the short record, read at a glance. */}
+        <section
+          aria-label="Currently and previously"
+          className="px-pad label-mono grid gap-6 bg-(--js-field) pt-6 pb-8 text-(--js-on-field) md:grid-cols-[1fr_1.4fr_1fr] md:gap-(--js-pad)"
+        >
+          <div>
+            <p className="mb-1.5 opacity-60">Currently</p>
+            <ul>
+              {record.currently.map((r) => (
+                <li key={r.text}>{r.href ? <a href={r.href} className="hover:underline">{r.text}</a> : r.text}</li>
+              ))}
+            </ul>
           </div>
-
-          <div className="relative mt-6 flex-1 lg:mt-4 lg:flex lg:min-h-[min(50vw,46rem)] lg:flex-col lg:justify-center">
-            <div className="arrive pointer-events-none relative z-[1] ml-auto -mr-[18vw] aspect-square w-[94vw] overflow-hidden rounded-full sm:-mr-[14vw] sm:w-[60vw] lg:absolute lg:top-0 lg:-right-[9rem] lg:mr-0 lg:w-[min(50vw,46rem)]">
-              <Image
-                src={person.portrait}
-                alt={`Portrait of ${person.name}`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 50vw, 94vw"
-                className="object-cover object-[50%_30%] saturate-[0.9]"
-              />
-              <span aria-hidden className="absolute inset-0 rounded-full ring-1 ring-(--pm-hair-strong) ring-inset" />
-            </div>
-
-            <div className={`${wrap} relative z-[2] -mt-[19vw] sm:-mt-[10vw] lg:mt-0`}>
-              <h1
-                id="hero-name"
-                className="font-display max-w-[9ch] text-[clamp(3.5rem,18.5vw,6rem)] leading-[0.9] max-lg:[text-shadow:0_2px_24px_var(--pm-ground)] tracking-[-0.04em] lg:text-[min(8.2vw,7.75rem)]"
-              >
-                {person.name}
-              </h1>
-            </div>
-
-            <div aria-hidden className="relative z-0 my-8 flex items-center lg:my-11">
-              <div className="w-6 shrink-0 sm:w-10 lg:w-[max(2.5rem,calc((100vw-75rem)/2+2.5rem))]" />
-              <Node />
-              <span className="draw block h-px flex-1 bg-(--pm-hair-strong)" />
-            </div>
-
-            <div className={`${wrap} relative z-[2]`}>
-              <div className="max-w-[38rem] space-y-6 lg:max-w-[min(36rem,calc(50vw-7rem))]">
-                <p className="text-[1.25rem] leading-[1.6] text-(--pm-text) sm:text-[1.375rem]">{person.statement}</p>
-                <p className="text-lg leading-[1.6] text-(--pm-text-2)">{person.voice}</p>
-              </div>
-            </div>
+          <div>
+            <p className="mb-1.5 opacity-60">Previously</p>
+            <ul>
+              {record.previously.map((r) => (
+                <li key={r.text}>{r.text}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="mb-1.5 opacity-60">Availability</p>
+            <p>
+              <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-(--js-red) align-[1px] ring-3 ring-(--js-on-field)" />
+              {record.availability}
+            </p>
           </div>
         </section>
 
-        {/* What I do now: a horizontal chain, one node per service. */}
-        <section aria-labelledby="services" className={`${wrap} pt-8 pb-16 sm:pb-24 lg:pt-20 lg:pb-28`}>
-          <h2 id="services" className={h2}>
+        {/* What I do now: first person, the offer in full. */}
+        <section id="practice" aria-labelledby="practice-h" className={section}>
+          <h2 id="practice-h" className={label}>
             {services.title}
           </h2>
-          <ol className="relative mt-10 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-10">
-            <span aria-hidden className="absolute top-[4.5px] right-0 left-0 hidden h-px bg-(--pm-hair-strong) md:block" />
-            {services.items.map((s) => (
-              <li key={s.name} className="group/item relative grid grid-cols-[10px_1fr] gap-x-5 md:block">
-                <span
-                  aria-hidden
-                  className="absolute top-[1.1rem] -bottom-[3.25rem] left-[4.5px] w-px bg-(--pm-hair-strong) group-last/item:hidden md:hidden"
-                />
-                <Node className="mt-[0.7rem] ring-4 ring-(--pm-ground) md:mt-0" />
-                <div>
-                  <h3 className="font-display text-[1.625rem] leading-tight tracking-[-0.02em] md:mt-6">{s.name}</h3>
-                  <p className="mt-3 max-w-[34ch] text-[1.0625rem] leading-[1.65] text-(--pm-text-2)">{s.body}</p>
-                </div>
+          <p className="mt-9 max-w-[24em] text-[clamp(1.625rem,3.1vw,3rem)] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
+            <Marked {...person.intro} />
+          </p>
+          <ol className="mt-[clamp(4rem,8vw,7.5rem)] border-t border-(--js-ink)">
+            {services.items.map((s, i) => (
+              <li
+                key={s.name}
+                className="grid items-baseline gap-2 border-b border-(--js-rule) pt-7 pb-8 md:grid-cols-[4.5rem_1.1fr_1fr] md:gap-(--js-pad)"
+              >
+                <span aria-hidden className="label-mono text-(--js-red-deep)">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-[clamp(1.75rem,3.1vw,2.875rem)] leading-none font-semibold tracking-[-0.045em]">{s.name}</h3>
+                <p className="max-w-[42ch] text-(--js-muted)">{s.body}</p>
               </li>
             ))}
           </ol>
         </section>
 
         {/* How I work: heading holds still while the principles scroll past. */}
-        <section aria-labelledby="principles" className="border-t border-(--pm-hair)">
-          <div className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:py-28`}>
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-16">
-                <h2 id="principles" className={h2}>
+        <section aria-labelledby="principles-h" className={`${section} pt-0!`}>
+          <div className="grid gap-10 md:grid-cols-[5fr_7fr] md:gap-(--js-pad)">
+            <div>
+              <div className="md:sticky md:top-12">
+                <h2 id="principles-h" className={bigH2}>
                   {principles.title}
                 </h2>
-                <p className="mt-6 text-[1.0625rem]">
-                  <a href={principles.more.href} className={`${link} text-(--pm-text-2)`}>
-                    {principles.more.label}
+                <p className="mt-5">
+                  <a href={principles.more.href} className={textLink}>
+                    {principles.more.label} →
                   </a>
                 </p>
               </div>
             </div>
-            <ol className="lg:col-span-7 lg:col-start-6">
+            <ol>
               {principles.items.map((p, i) => (
-                <li
-                  key={p.name}
-                  className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-(--pm-hair) py-8 first:pt-0 last:border-b-0 sm:grid-cols-[3.5rem_1fr]"
-                >
-                  <span aria-hidden className="pt-1.5 text-sm tabular-nums text-(--pm-orange-soft)">
+                <li key={p.name} className="grid grid-cols-[3rem_1fr] border-t border-(--js-rule) py-5.5">
+                  <span aria-hidden className="label-mono pt-1.5 text-(--js-red-deep)">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="font-display text-[1.5rem] leading-tight tracking-[-0.02em]">{p.name}</h3>
-                    <p className="mt-3 max-w-[56ch] text-[1.0625rem] leading-[1.65] text-(--pm-text-2)">{p.body}</p>
+                    <h3 className="text-[1.375rem] font-semibold tracking-[-0.025em]">{p.name}</h3>
+                    <p className="mt-1 max-w-[52ch] text-(--js-muted)">{p.body}</p>
                   </div>
                 </li>
               ))}
@@ -181,186 +230,139 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Selected work: one case told properly, then the room it sits in. */}
-        <section aria-labelledby="work" className="border-t border-(--pm-hair)">
-          <div className={`${wrap} py-16 sm:py-24 lg:py-28`}>
-            <h2 id="work" className={h2}>
-              {work.title}
-            </h2>
-
-            <article aria-labelledby="work-featured" className="mt-10 grid gap-10 sm:mt-14 sm:gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-5">
-                <h3 id="work-featured">
-                  <Image src={featured.logo} alt={featured.name} width={155} height={50} className="h-11 w-auto" />
-                </h3>
-                <p className="mt-8 max-w-[44ch] text-[1.125rem] leading-[1.65] text-(--pm-text-2)">{featured.summary}</p>
-                <p className="mt-8 text-[1.0625rem]">
-                  <a href={featured.href} className={link}>
-                    {featured.cta}
-                  </a>
-                </p>
-              </div>
-
-              <div className="lg:col-span-6 lg:col-start-7">
-                <dl className="grid grid-cols-3 gap-4 border-y sm:gap-6 border-(--pm-hair) py-8">
-                  {featured.results.map((r) => (
-                    <div key={r.label} className="flex flex-col-reverse justify-end gap-2">
-                      <dt className="text-[0.9375rem] leading-snug text-(--pm-muted)">{r.label}</dt>
-                      <dd className="font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-none tracking-[-0.03em]">{r.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-3 text-[0.8125rem] text-(--pm-faint)">{featured.resultsSource}</p>
-              </div>
-            </article>
-
-            <div className="mt-14 border-t border-(--pm-hair) pt-10 sm:mt-20 lg:mt-28">
-              <h3 className="text-[0.9375rem] text-(--pm-muted)">{work.clientsLabel}</h3>
-              <ul className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-9 sm:flex sm:flex-wrap sm:gap-x-12 sm:gap-y-10 lg:justify-between">
-                {work.clients.map((c) => (
-                  <li key={c.name}>
-                    <ClientLogo name={c.name} logo={c.logo} />
-                  </li>
-                ))}
-              </ul>
+        {/* Selected work: SALT told once at normal weight, then the room it sits in. */}
+        <section id="work" aria-labelledby="work-h" className={`${section} bg-(--js-paper-2)`}>
+          <h2 id="work-h" className={label}>
+            {work.title}
+          </h2>
+          <article aria-labelledby="work-featured" className="mt-9 grid gap-8 border-t border-(--js-ink) pt-8 md:grid-cols-[5fr_7fr] md:gap-(--js-pad)">
+            <div>
+              <h3 id="work-featured" className="text-[clamp(2.25rem,4vw,3.75rem)] leading-[0.95] font-bold tracking-[-0.055em]">
+                {featured.name}
+              </h3>
+              <p className="label-mono mt-3 text-(--js-muted)">{featured.role}</p>
             </div>
-          </div>
-        </section>
-
-        {/* Writing: a dated index. */}
-        <section aria-labelledby="writing" className="border-t border-(--pm-hair)">
-          <div className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:py-28`}>
-            <div className="lg:col-span-4">
-              <h2 id="writing" className={h2}>
-                {writing.title}
-              </h2>
-            </div>
-            <div className="lg:col-span-8">
-              <ul>
-                {writing.items.map((w) => (
-                  <li key={w.href} className="border-b border-(--pm-hair) py-7 first:pt-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-x-8">
-                    <time dateTime={w.date} className="block pt-1.5 text-[0.9375rem] tabular-nums text-(--pm-muted)">
-                      {readableDate(w.date)}
-                    </time>
-                    <div className="mt-2 sm:mt-0">
-                      <h3 className="font-display text-[1.5rem] leading-[1.2] tracking-[-0.02em] text-balance">
-                        <a href={w.href} className={quietLink}>
-                          {w.title}
-                        </a>
-                      </h3>
-                      <p className="mt-2 max-w-[56ch] text-[1.0625rem] leading-[1.6] text-(--pm-text-2)">{w.summary}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 text-[1.0625rem] sm:pl-[calc(10rem+2rem)]">
-                <a href={writing.more.href} className={`${link} text-(--pm-text-2)`}>
-                  {writing.more.label}
-                </a>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Building in the open and Background share a band: two short lists, side by side. */}
-        <div className="border-t border-(--pm-hair)">
-          <div className={`${wrap} grid gap-16 py-16 sm:gap-20 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28`}>
-            <section aria-labelledby="projects" className="lg:col-span-6">
-              <h2 id="projects" className={h2}>
-                {projects.title}
-              </h2>
-              <ul className="mt-10 space-y-12 sm:mt-12">
-                {projects.items.map((p) => (
-                  <li key={p.name} className="group/item relative grid grid-cols-[10px_1fr] gap-x-6">
-                    <span
-                      aria-hidden
-                      className="absolute top-[1.1rem] -bottom-[3.9rem] left-[4.5px] w-px bg-(--pm-hair-strong) group-last/item:hidden"
-                    />
-                    <Node className="mt-[0.8rem] ring-4 ring-(--pm-ground)" />
-                    <div>
-                      <h3>
-                        <a href={p.href} className="group inline-flex items-center gap-3 rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--pm-orange)">
-                          {p.logo ? <Image src={p.logo} alt="" width={28} height={28} className="size-7 rounded-[6px]" /> : null}
-                          <span className="font-display text-[1.75rem] leading-tight tracking-[-0.02em] underline decoration-transparent decoration-2 underline-offset-[0.2em] transition-colors duration-150 group-hover:decoration-(--pm-orange)">
-                            {p.name}
-                          </span>
-                        </a>
-                      </h3>
-                      <p className="font-terminal mt-1 text-sm text-(--pm-muted)">{host(p.href)}</p>
-                      <p className="mt-4 max-w-[44ch] text-[1.0625rem] leading-[1.6] text-(--pm-text-2)">{p.note}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section aria-labelledby="background" className="lg:col-span-5 lg:col-start-8">
-              <h2 id="background" className={h2}>
-                {background.title}
-              </h2>
-              <dl className="mt-10 sm:mt-12">
-                {background.items.map((b) => (
-                  <div key={b.when} className="grid gap-1.5 border-t border-(--pm-hair) py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-x-6 sm:gap-y-0">
-                    <dt className="pt-0.5 text-[0.9375rem] tabular-nums text-(--pm-muted)">{b.when}</dt>
-                    <dd className="text-[1.0625rem] leading-[1.55] text-(--pm-text-2)">{b.what}</dd>
+            <div>
+              <p className="max-w-[46ch] text-[1.1875rem] leading-[1.45]">{featured.summary}</p>
+              <dl className="mt-7 grid grid-cols-2 gap-x-12 gap-y-5 sm:flex sm:flex-wrap">
+                {featured.results.map((r) => (
+                  <div key={r.label} className="flex flex-col-reverse gap-1.5">
+                    <dt className="label-mono text-(--js-muted)">{r.label}</dt>
+                    <dd className="text-[2.125rem] leading-none font-semibold tracking-[-0.04em] tabular-nums">{r.value}</dd>
                   </div>
                 ))}
               </dl>
-            </section>
+              <p className="label-mono mt-4 text-(--js-muted)">{featured.resultsSource}</p>
+              <p className="mt-5">
+                <a href={featured.href} className={textLink}>
+                  {featured.cta} →
+                </a>
+              </p>
+            </div>
+          </article>
+          <div className="mt-[4.5rem] flex flex-wrap items-center gap-x-[clamp(1.75rem,4vw,4rem)] gap-y-8 border-t border-(--js-rule) pt-7">
+            <h3 className="label-mono text-(--js-muted)">{work.clientsLabel}</h3>
+            <ul className="contents">
+              {work.clients.map((c) => (
+                <li key={c.name}>
+                  <ClientLogo name={c.name} logo={c.logo} />
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </section>
 
-        {/* Contact: the one raised surface on the page. */}
-        <section id="contact" aria-labelledby="contact-title" className={`${wrap} pb-16 sm:pb-20 lg:pb-28`}>
-          <div className="grid gap-12 -mx-3 rounded-[1.75rem] bg-(--pm-raised) px-5 py-10 sm:mx-0 sm:rounded-[2rem] sm:px-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:p-16">
-            <div className="lg:col-span-5">
-              <h2 id="contact-title" className={h2}>
+        {/* Building in the open: the dark band goes to what he's making now. */}
+        <section aria-labelledby="projects-h" className={`${section} bg-(--js-ink) text-(--js-paper)`}>
+          <h2 id="projects-h" className={`${label} text-[rgba(241,237,228,0.55)]!`}>
+            {projects.title}
+          </h2>
+          <ul className="mt-14 grid gap-(--js-pad) md:grid-cols-2">
+            {projects.items.map((p) => (
+              <li key={p.name} className="border-t border-(--js-on-field-rule) pt-6.5">
+                <h3 className="text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.055em]">{p.name}</h3>
+                <p className="mt-4 max-w-[40ch] opacity-75">{p.note}</p>
+                <a href={p.href} className={`label-mono mt-5 inline-block ${textLink}`}>
+                  {host(p.href)} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Writing: a dated index. */}
+        <section id="writing" aria-labelledby="writing-h" className={section}>
+          <h2 id="writing-h" className={bigH2}>
+            {writing.title}
+          </h2>
+          <ol className="mt-12 border-t border-(--js-ink)">
+            {writing.items.map((w) => (
+              <li key={w.href} className="border-b border-(--js-rule)">
+                <article className="grid gap-1.5 py-6.5 md:grid-cols-[11rem_1fr] md:gap-(--js-pad)">
+                  <time dateTime={w.date} className="label-mono pt-2 text-(--js-muted)">
+                    {readableDate(w.date)}
+                  </time>
+                  <a href={w.href} className="group">
+                    <h3 className="text-[clamp(1.375rem,2.1vw,2rem)] leading-[1.1] font-semibold tracking-[-0.035em] text-balance transition-colors duration-150 group-hover:text-(--js-field)">
+                      {w.title}
+                    </h3>
+                    <p className="mt-1.5 text-(--js-muted)">{w.summary}</p>
+                  </a>
+                </article>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-7">
+            <a href={writing.more.href} className={textLink}>
+              {writing.more.label} →
+            </a>
+          </p>
+        </section>
+
+        {/* Background: the long record, dated. */}
+        <section id="background" aria-labelledby="background-h" className={`${section} pt-0!`}>
+          <h2 id="background-h" className={bigH2}>
+            {background.title}
+          </h2>
+          <dl className="mt-10 max-w-[56rem] border-t border-(--js-ink)">
+            {background.items.map((b) => (
+              <div key={b.when} className="grid gap-1 border-b border-(--js-rule) py-4.5 sm:grid-cols-[9rem_1fr] sm:gap-5">
+                <dt className="label-mono pt-0.5 text-(--js-muted)">{b.when}</dt>
+                <dd>{b.what}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* Contact: the page ends back on the cobalt it started with. */}
+        <section id="contact" aria-labelledby="contact-h" className={`${section} bg-(--js-field) text-(--js-on-field)`}>
+          <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-(--js-pad)">
+            <div>
+              <h2 id="contact-h" className="max-w-[8ch] text-[clamp(3.5rem,8vw,8rem)] leading-[0.85] font-bold tracking-[-0.065em]">
                 {contact.title}
               </h2>
-              <p className="mt-6 max-w-[40ch] text-lg leading-[1.6] text-(--pm-text-2)">{contact.fit}</p>
+              <p className="mt-8 max-w-[34ch] text-[clamp(1.1875rem,1.6vw,1.5rem)] leading-[1.35]">{contact.fit}</p>
             </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <ContactForm />
-            </div>
+            <ContactForm />
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-(--pm-hair)">
-        <div className={`${wrap} flex flex-col gap-10 py-12 lg:flex-row lg:items-center lg:justify-between`}>
-          <div className="flex items-center gap-4">
-            <span className="relative size-12 shrink-0 overflow-hidden rounded-full">
-              <Image src={person.portrait} alt="" fill sizes="48px" className="object-cover object-[50%_30%]" />
-            </span>
-            <div>
-              <p className="font-display text-lg tracking-[-0.01em]">{person.name}</p>
-              <p className="text-sm text-(--pm-muted)">
-                © {new Date().getFullYear()} {person.name}. All rights reserved.
-              </p>
-            </div>
-          </div>
-          <nav aria-label="Elsewhere">
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-5 sm:flex sm:flex-wrap sm:items-center sm:gap-y-6">
-              {links.map((l) => (
-                <li key={l.name}>
-                  <a
-                    href={l.href}
-                    className="group flex items-center gap-2.5 rounded-[4px] text-(--pm-muted) transition-colors duration-150 hover:text-(--pm-text) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--pm-orange)"
-                  >
-                    {l.logo && boxedMarks.has(l.logo) ? (
-                      <Image src={l.logo} alt="" width={24} height={24} className="size-6 grayscale transition-[filter] duration-150 group-hover:grayscale-0" />
-                    ) : l.logo ? (
-                      <Mark src={l.logo} className="size-6" />
-                    ) : null}
-                    <span className={l.logo ? "font-display text-base tracking-[-0.01em]" : "font-display text-xl tracking-[-0.03em]"}>
-                      {l.name}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+      <footer className="px-pad label-mono flex flex-col gap-6 border-t border-(--js-on-field-rule) bg-(--js-field) pt-6 pb-7 text-(--js-on-field) md:flex-row md:items-center md:justify-between">
+        <nav aria-label="Elsewhere">
+          <ul className="flex flex-wrap gap-x-5.5 gap-y-3">
+            {links.map((l) => (
+              <li key={l.name}>
+                <a href={l.href} rel={ownProfiles.has(l.name) ? "me" : undefined} className="opacity-80 transition-opacity duration-150 hover:opacity-100">
+                  {l.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p className="opacity-60">
+          © {new Date().getFullYear()} {person.name} · Updated <time dateTime={updated}>{readableDate(updated)}</time>
+        </p>
       </footer>
     </>
   );

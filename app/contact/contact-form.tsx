@@ -4,8 +4,8 @@ import { contact } from "../content";
 import { useContactForm } from "./use-contact-form";
 
 const field =
-  "mt-2 block w-full rounded-xl border border-(--pm-hair) bg-(--pm-surface) px-4 py-3 font-terminal text-[0.9375rem] text-(--pm-text) caret-(--pm-orange) transition-colors duration-150 placeholder:text-(--pm-faint) hover:border-(--pm-hair-strong) focus:border-(--pm-orange) focus:outline-none";
-const label = "block text-[0.9375rem] font-medium text-(--pm-text)";
+  "mt-2 block w-full rounded-xl border border-(--js-on-field-rule) bg-white/10 px-4 py-3 text-base text-(--js-on-field) caret-(--js-red) transition-colors duration-150 placeholder:text-white/50 hover:border-white/50 focus:border-(--js-on-field) focus:bg-white/15 focus:outline-none";
+const label = "block text-[0.9375rem] font-medium text-(--js-on-field)";
 
 // A radio group drawn as pills: the native input stays for keyboard and form semantics, visually hidden.
 function Choices({ name, legend, options, value }: { name: string; legend: string; options: string[]; value?: string }) {
@@ -16,12 +16,12 @@ function Choices({ name, legend, options, value }: { name: string; legend: strin
         {options.map((option) => (
           <label
             key={option}
-            className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-(--pm-hair) bg-(--pm-surface) py-2 pr-4 pl-3 text-[0.9375rem] text-(--pm-text-2) transition-colors duration-150 hover:border-(--pm-hair-strong) has-checked:border-(--pm-orange) has-checked:text-(--pm-text) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--pm-orange)"
+            className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-(--js-on-field-rule) bg-white/10 py-2 pr-4 pl-3 text-[0.9375rem] text-(--js-on-field)/85 transition-colors duration-150 hover:border-white/50 has-checked:border-(--js-on-field) has-checked:bg-(--js-on-field) has-checked:text-(--js-field) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--js-red)"
           >
             <input type="radio" name={name} value={option} defaultChecked={value === option} className="sr-only" />
             <span
               aria-hidden
-              className="block size-2.5 rounded-full border border-(--pm-hair-strong) transition-colors duration-150 group-has-checked:border-(--pm-orange) group-has-checked:bg-(--pm-orange)"
+              className="block size-2.5 rounded-full border border-white/50 transition-colors duration-150 group-has-checked:border-(--js-red) group-has-checked:bg-(--js-red)"
             />
             {option}
           </label>
@@ -38,8 +38,8 @@ export function ContactForm() {
   if (state.status === "sent") {
     return (
       <div role="status" className="flex items-start gap-4">
-        <span aria-hidden className="mt-3 block size-2.5 shrink-0 rounded-full bg-(--pm-orange)" />
-        <p className="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.2] tracking-[-0.02em]">{contact.sent}</p>
+        <span aria-hidden className="mt-3 block size-2.5 shrink-0 rounded-full bg-(--js-red)" />
+        <p className="text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.2] font-medium tracking-[-0.03em]">{contact.sent}</p>
       </div>
     );
   }
@@ -62,7 +62,7 @@ export function ContactForm() {
       <Choices name="help" legend={fields.help} options={fields.helpOptions} value={defaults.help} />
       <label className={`${label} sm:col-span-2`}>
         {fields.message}
-        <span className="mt-1 block font-normal text-(--pm-muted)">{fields.messageHint}</span>
+        <span className="mt-1 block font-normal text-(--js-on-field)/70">{fields.messageHint}</span>
         <textarea
           name="message"
           required
@@ -76,12 +76,12 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="cursor-pointer rounded-full bg-(--pm-orange) px-7 py-3 text-base font-semibold text-(--pm-ground) transition-colors duration-150 hover:bg-(--pm-orange-deep) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--pm-orange) disabled:opacity-45"
+          className="label-mono cursor-pointer rounded-full bg-(--js-red) px-7 py-3.5 text-white transition-colors duration-150 hover:bg-(--js-red-deep) disabled:opacity-45"
         >
           {pending ? contact.sending : contact.submit}
         </button>
         {state.status === "error" ? (
-          <p role="alert" className="text-[0.9375rem] text-(--pm-orange-soft)">
+          <p role="alert" className="rounded-md bg-(--js-on-field) px-3 py-1.5 text-[0.9375rem] text-(--js-red-deep)">
             {state.message}
           </p>
         ) : null}

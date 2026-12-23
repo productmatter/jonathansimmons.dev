@@ -16,8 +16,11 @@ export function StructuredData() {
       url: siteUrl,
       image: `${siteUrl}${person.portrait}`,
       description: person.statement,
-      jobTitle: person.jobTitle,
-      worksFor: { "@type": "Organization", name: "Product Matter", url: "https://productmatter.co" },
+      jobTitle: person.jobTitles,
+      worksFor: [
+        { "@type": "Organization", name: "Product Matter", url: "https://productmatter.co" },
+        { "@type": "Organization", name: "SALT", url: "https://saltinsure.com" },
+      ],
       founder: [
         { "@type": "Organization", name: "Product Matter", url: "https://productmatter.co" },
         { "@type": "Organization", name: "SALT", url: "https://saltinsure.com" },

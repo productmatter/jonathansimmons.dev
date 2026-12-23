@@ -5,13 +5,41 @@ export const siteUrl = "https://jonathansimmons.dev";
 export const person = {
   name: "Jonathan Simmons",
   alternateNames: ["David Jonathan Simmons", "Jonathan D. Simmons"],
-  portrait: "/jonathan.jpg",
-  jobTitle: "Founder, Product Matter",
+  portrait: "/jonathan-2024.jpg",
+  avatar: "/avatar.svg",
+  jobTitles: ["Founder, Product Matter", "Co-founder and CEO, SALT"],
   // The entity statement: plain, third person, reused across profiles so answer engines can tell him apart.
   statement:
-    "Jonathan Simmons is a product entrepreneur, the founder of Product Matter, a product studio, and a co-founder of SALT, an insurtech platform for independent insurance agents. He helps software companies put AI to work inside their engineering teams and leads product strategy as a fractional chief product officer.",
-  voice:
-    "I'm as comfortable wiring up agent infrastructure as I am reading an income statement, and I'll tell you which one your problem actually lives in.",
+    "Jonathan Simmons is a product entrepreneur, the founder of Product Matter, a product studio, and the co-founder and CEO of SALT, an insurtech platform for independent insurance agents. He helps software companies put AI to work inside their engineering teams and leads product strategy as a fractional chief product officer.",
+  // Short form of the statement for the meta description and search snippets (under 160 characters).
+  summary:
+    "Jonathan Simmons is a product entrepreneur: founder of Product Matter, co-founder and CEO of SALT. AI in engineering and fractional product leadership.",
+  // Visible copy is first person. `mark` is the phrase underlined in red.
+  headline: {
+    before: "Together, we look at a product from every angle until we find ",
+    mark: "what everyone missed",
+    after: ". Then we build it.",
+  },
+  intro: {
+    before:
+      "I'm a product entrepreneur, the founder of Product Matter, a product studio, and the co-founder and CEO of SALT. I help software companies ",
+    mark: "put AI to work",
+    after: " inside their engineering teams, and lead product strategy as a fractional chief product officer.",
+  },
+};
+
+export const record = {
+  currently: [
+    { text: "Founder, Product Matter", href: "https://productmatter.co" },
+    { text: "Co-founder and CEO, SALT", href: "https://saltinsure.com" },
+    { text: "Fractional chief product officer" },
+  ],
+  previously: [
+    { text: "Executive Director of Digital Products, Gateway Church" },
+    { text: "Lead Engineer, Watchman Monitoring" },
+    { text: "Co-founder, Hivemind Labs" },
+  ],
+  availability: "A small number of engagements",
 };
 
 export const services = {
@@ -65,6 +93,7 @@ export const work = {
     name: "SALT",
     href: "https://productmatter.co/work/salt",
     logo: "/clients/salt.svg",
+    role: "Fractional CPO from January 2019, now co-founder and CEO",
     summary:
       "From an in-house digital form tool to a SaaS platform for the independent insurance agent market. I led it as fractional chief product officer from January 2019, then with a Product Matter product team.",
     results: [
@@ -130,7 +159,7 @@ export const projects = {
 export const background = {
   title: "Background",
   items: [
-    { when: "2019 to now", what: "Founder, Product Matter. Co-founder and former CEO of SALT, built through Product Matter." },
+    { when: "2019 to now", what: "Founder, Product Matter. Co-founder and CEO of SALT, built through Product Matter." },
     { when: "2016 to 2019", what: "Executive Director of Digital Products, Gateway Church." },
     { when: "2010 to 2016", what: "Lead Engineer, Watchman Monitoring." },
     {
@@ -172,4 +201,4 @@ export const links = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/jonathandsimmons", logo: "/logos/linkedin.svg" },
 ];
 
-export const updated = "2026-12-21";
+export const updated = "2026-12-23";
