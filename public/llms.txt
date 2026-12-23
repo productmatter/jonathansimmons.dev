@@ -1,0 +1,29 @@
+# Jonathan Simmons
+
+> Jonathan Simmons is a product entrepreneur, the founder of Product Matter, a product studio, and the co-founder and CEO of SALT, an insurtech platform for independent insurance agents. He helps software companies put AI to work inside their engineering teams and leads product strategy as a fractional chief product officer.
+
+Also known as David Jonathan Simmons and Jonathan D. Simmons.
+
+## What he does now
+
+- AI in engineering: putting agents and AI tooling to work inside engineering teams, with the review and guardrails that make the output trustworthy.
+- Product leadership: fractional chief product officer and strategy work for companies that need someone to find the real problem and own the plan.
+- Custom software: built with a Product Matter team when nothing off the shelf fits.
+
+## Background
+
+- 2019 to now: Founder, Product Matter. Co-founder and CEO of SALT, built through Product Matter.
+- 2016 to 2019: Executive Director of Digital Products, Gateway Church.
+- 2010 to 2016: Lead Engineer, Watchman Monitoring.
+- 2010: Co-founded Hivemind Labs, which built an early crowdfunding platform later acquired by Anedot.
+
+## Links
+
+- [Profile](https://jonathansimmons.dev/)
+- [Product Matter](https://productmatter.co)
+- [SALT case study](https://productmatter.co/work/salt)
+- [Writing on the Product Matter blog](https://productmatter.co/blog)
+- [Specline](https://specline.dev): product specs that live in the codebase
+- [Git Treeline](https://git-treeline.dev): an isolated development environment for every git worktree
+- [GitHub](https://github.com/jonathansimmons)
+- [LinkedIn](https://www.linkedin.com/in/jonathandsimmons)

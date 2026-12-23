@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+ * Personal palette: cobalt field, warm paper, ink, and the red from the cap in the 2024 portrait.
+ * Red is for actions and emphasis only. Tokens are scoped to .site and used through Tailwind's
+ * arbitrary-property syntax, e.g. bg-(--js-field).
+ */
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--js-red);
+    outline-offset: 3px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .site {
+    --js-field: #1f3ee0;
+    --js-paper: #f1ede4;
+    --js-paper-2: #e8e2d5;
+    --js-ink: #0d0f1a;
+    --js-muted: #55576a;
+    --js-rule: rgba(13, 15, 26, 0.14);
+    --js-red: #d8262e;
+    --js-red-deep: #b81d25;
+    --js-on-field: #f1ede4;
+    --js-on-field-rule: rgba(241, 237, 228, 0.25);
+    --js-pad: clamp(1.25rem, 3.2vw, 3rem);
+
+    font-family: var(--js-font-display), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    background: var(--js-paper);
+    color: var(--js-ink);
+  }
+}
+
+/* Small uppercase monospace labels: metadata, numbering, links in the chrome. */
+@utility label-mono {
+  font-family: var(--js-font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+@utility px-pad {
+  padding-inline: var(--js-pad);
+}
+
+/* The red underline for the one emphasised phrase in a sentence, and for text links. */
+@utility mark-red {
+  text-decoration-line: underline;
+  text-decoration-color: var(--js-red);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: none;
+}
+
+/* A flat mark recoloured to currentColor. Set --logo to url(...) on the element. */
+@utility logo-mask {
+  background-color: currentColor;
+  mask: var(--logo) center / contain no-repeat;
+}
