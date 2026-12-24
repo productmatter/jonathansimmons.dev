@@ -108,12 +108,6 @@
   }
 }
 
-@keyframes js-underline {
-  from {
-    background-size: 0% 0.12em;
-  }
-}
-
 @keyframes js-pulse {
   from {
     scale: 1;
@@ -148,15 +142,6 @@
     animation: js-settle 1.8s var(--ease-out) 350ms both;
   }
 
-  /* The red underline draws in. A background stroke stands in for text-decoration so it can grow. */
-  .mark-draw {
-    text-decoration: none;
-    background: linear-gradient(var(--js-red), var(--js-red)) 0 calc(100% - 0.02em) / 100% 0.12em no-repeat;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    animation: js-underline 0.9s var(--ease-out) var(--d, 0ms) both;
-  }
-
   .pulse {
     position: relative;
   }
@@ -183,13 +168,6 @@
       animation: js-rise var(--ease-out) both;
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
-    }
-
-    .mark-scroll {
-      animation-duration: auto;
-      animation-timing-function: var(--ease-out);
-      animation-timeline: view();
-      animation-range: cover 18% cover 42%;
     }
 
     .rule-draw {
@@ -222,7 +200,7 @@
   z-index: 60;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.2' intercept='-1.1'/%3E%3CfeFuncG type='linear' slope='3.2' intercept='-1.1'/%3E%3CfeFuncB type='linear' slope='3.2' intercept='-1.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.28;
+  opacity: 0.36;
   mix-blend-mode: overlay;
 }
 
@@ -268,19 +246,6 @@
   100% { --gx: 78%; --gy: 18%; }
 }
 
-@keyframes js-name-back {
-  to {
-    translate: 0 18%;
-    opacity: 0.35;
-  }
-}
-
-@keyframes js-slide-in {
-  from {
-    translate: var(--slide, 6vw) 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .site::after {
     animation: js-grain 0.9s steps(5) infinite;
@@ -290,17 +255,48 @@
     animation: js-glow 26s ease-in-out infinite;
   }
 
+  @supports (animation-timeline: view()) {  }
+}
+
+/*
+ * Dot grid on the paper sections: a notebook's quiet structure. It travels a little slower than
+ * the content, which gives the page depth as it scrolls.
+ */
+.dots {
+  background-image: radial-gradient(circle at 1px 1px, rgba(13, 15, 26, 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+@keyframes js-dots-drift {
+  from {
+    background-position: 0 -90px;
+  }
+  to {
+    background-position: 0 90px;
+  }
+}
+
+/* The dark and cobalt bands arrive as an inset card and open out to the full width. */
+@keyframes js-open {
+  from {
+    clip-path: inset(0 var(--js-pad) round 1.75rem);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .name-back {
-      animation: js-name-back linear both;
+    .dots {
+      animation: js-dots-drift linear both;
       animation-timeline: view();
-      animation-range: exit -20% exit 100%;
     }
 
-    .slide-in {
-      animation: js-slide-in var(--ease-out) both;
+    .open-out {
+      animation: js-open linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 45%;
+      animation-range: entry 0% entry 100%;
     }
   }
 }

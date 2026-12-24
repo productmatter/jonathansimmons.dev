@@ -18,7 +18,7 @@ import { StructuredData } from "./structured-data";
 
 const section = "px-pad py-[clamp(5rem,10vw,9.5rem)]";
 const label = "label-mono flex items-center gap-3.5 text-(--js-muted) before:block before:h-px before:w-9 before:bg-current";
-const bigH2 = "slide-in text-[clamp(2.5rem,5.6vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.055em]";
+const bigH2 = "text-[clamp(2.5rem,5.6vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.055em]";
 const textLink =
   "group rounded-[2px] underline decoration-(--js-red) decoration-1 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-2";
 
@@ -29,15 +29,11 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
 // Profiles that are his, marked rel="me" so engines and other sites can verify the link.
 const ownProfiles = new Set(["GitHub", "LinkedIn", "Product Matter"]);
 
-type MarkedProps = { before: string; mark: string; after: string; draw?: string; delay?: number };
-
-function Marked({ before, mark, after, draw = "", delay }: MarkedProps) {
+function Marked({ before, mark, after }: { before: string; mark: string; after: string }) {
   return (
     <>
       {before}
-      <span className={`mark-red ${draw}`} style={delay ? ({ "--d": `${delay}ms` } as CSSProperties) : undefined}>
-        {mark}
-      </span>
+      <span className="mark-red">{mark}</span>
       {after}
     </>
   );
@@ -141,7 +137,7 @@ export default function Home() {
           <p className="enter label-mono opacity-75">{person.jobTitles.join(" · ")}</p>
           <h1
             id="name"
-            className="name-back mt-4 -ml-[0.05em] text-[19.5vw] leading-[0.82] font-bold tracking-[-0.065em] md:text-[11.9vw] md:leading-[0.8] md:whitespace-nowrap"
+            className="mt-4 -ml-[0.05em] text-[19.5vw] leading-[0.82] font-bold tracking-[-0.065em] md:text-[11.9vw] md:leading-[0.8] md:whitespace-nowrap"
           >
             {person.name.split(" ").map((word, i) => (
               <span key={word}>
@@ -153,7 +149,7 @@ export default function Home() {
             ))}
           </h1>
           <p style={delay(300)} className="enter mt-[clamp(1.75rem,3.4vw,3.25rem)] max-w-[17em] text-[clamp(1.875rem,4.3vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.045em] text-balance">
-            <Marked {...person.headline} draw="mark-draw" delay={950} />
+            <Marked {...person.headline} />
           </p>
           <figure className="enter-photo relative mt-[clamp(2.25rem,4.5vw,4rem)] aspect-[4/5] overflow-clip md:aspect-[16/7]">
             <Image
@@ -198,12 +194,12 @@ export default function Home() {
         </section>
 
         {/* What I do now: first person, the offer in full. */}
-        <section id="practice" aria-labelledby="practice-h" className={section}>
+        <section id="practice" aria-labelledby="practice-h" className={`${section} dots`}>
           <h2 id="practice-h" className={label}>
             {services.title}
           </h2>
           <p className="mt-9 max-w-[24em] text-[clamp(1.625rem,3.1vw,3rem)] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
-            <Marked {...person.intro} draw="mark-draw mark-scroll" />
+            <Marked {...person.intro} />
           </p>
           <ol className="rule-draw mt-[clamp(4rem,8vw,7.5rem)] border-t border-(--js-ink)">
             {services.items.map((s, i) => (
@@ -222,7 +218,7 @@ export default function Home() {
         </section>
 
         {/* How I work: heading holds still while the principles scroll past. */}
-        <section aria-labelledby="principles-h" className={`${section} pt-0!`}>
+        <section aria-labelledby="principles-h" className={`${section} dots pt-0!`}>
           <div className="grid gap-10 md:grid-cols-[5fr_7fr] md:gap-(--js-pad)">
             <div>
               <div className="md:sticky md:top-12">
@@ -253,13 +249,13 @@ export default function Home() {
         </section>
 
         {/* Selected work: SALT told once at normal weight, then the room it sits in. */}
-        <section id="work" aria-labelledby="work-h" className={`${section} bg-(--js-paper-2)`}>
+        <section id="work" aria-labelledby="work-h" className={`${section} dots bg-(--js-paper-2)`}>
           <h2 id="work-h" className={label}>
             {work.title}
           </h2>
           <article aria-labelledby="work-featured" className="rule-draw mt-9 grid gap-8 border-t border-(--js-ink) pt-8 md:grid-cols-[5fr_7fr] md:gap-(--js-pad)">
             <div>
-              <h3 id="work-featured" className="slide-in text-[clamp(2.25rem,4vw,3.75rem)] leading-[0.95] font-bold tracking-[-0.055em]">
+              <h3 id="work-featured" className="text-[clamp(2.25rem,4vw,3.75rem)] leading-[0.95] font-bold tracking-[-0.055em]">
                 {featured.name}
               </h3>
               <p className="label-mono mt-3 text-(--js-muted)">{featured.role}</p>
@@ -295,25 +291,28 @@ export default function Home() {
         </section>
 
         {/* Building in the open: the dark band goes to what he's making now. */}
-        <section aria-labelledby="projects-h" className={`${section} bg-(--js-ink) text-(--js-paper)`}>
-          <h2 id="projects-h" className={`${label} text-[rgba(241,237,228,0.55)]!`}>
-            {projects.title}
-          </h2>
-          <ul className="mt-14 grid gap-(--js-pad) md:grid-cols-2">
-            {projects.items.map((p) => (
-              <li key={p.name} className="reveal border-t border-(--js-on-field-rule) pt-6.5">
-                <h3 className="slide-in text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.055em]">{p.name}</h3>
-                <p className="mt-4 max-w-[40ch] opacity-75">{p.note}</p>
-                <a href={p.href} className={`label-mono mt-5 inline-block ${textLink}`}>
-                  {host(p.href)} <Arrow />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {/* The band opens out over the work section's paper, so its sides match while it does. */}
+        <div className="bg-(--js-paper-2)">
+          <section aria-labelledby="projects-h" className={`${section} open-out bg-(--js-ink) text-(--js-paper)`}>
+            <h2 id="projects-h" className={`${label} text-[rgba(241,237,228,0.55)]!`}>
+              {projects.title}
+            </h2>
+            <ul className="mt-14 grid gap-(--js-pad) md:grid-cols-2">
+              {projects.items.map((p) => (
+                <li key={p.name} className="reveal border-t border-(--js-on-field-rule) pt-6.5">
+                  <h3 className="text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.055em]">{p.name}</h3>
+                  <p className="mt-4 max-w-[40ch] opacity-75">{p.note}</p>
+                  <a href={p.href} className={`label-mono mt-5 inline-block ${textLink}`}>
+                    {host(p.href)} <Arrow />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
 
         {/* Writing: a dated index. */}
-        <section id="writing" aria-labelledby="writing-h" className={section}>
+        <section id="writing" aria-labelledby="writing-h" className={`${section} dots`}>
           <h2 id="writing-h" className={bigH2}>
             {writing.title}
           </h2>
@@ -342,7 +341,7 @@ export default function Home() {
         </section>
 
         {/* Background: the long record, dated. */}
-        <section id="background" aria-labelledby="background-h" className={`${section} pt-0!`}>
+        <section id="background" aria-labelledby="background-h" className={`${section} dots pt-0!`}>
           <h2 id="background-h" className={bigH2}>
             {background.title}
           </h2>
@@ -357,10 +356,10 @@ export default function Home() {
         </section>
 
         {/* Contact: the page ends back on the cobalt it started with. */}
-        <section id="contact" aria-labelledby="contact-h" className={`${section} field-glow bg-(--js-field) text-(--js-on-field)`}>
+        <section id="contact" aria-labelledby="contact-h" className={`${section} field-glow open-out bg-(--js-field) text-(--js-on-field)`}>
           <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-(--js-pad)">
             <div>
-              <h2 id="contact-h" className="slide-in max-w-[8ch] text-[clamp(3.5rem,8vw,8rem)] leading-[0.85] font-bold tracking-[-0.065em]">
+              <h2 id="contact-h" className="max-w-[8ch] text-[clamp(3.5rem,8vw,8rem)] leading-[0.85] font-bold tracking-[-0.065em]">
                 {contact.title}
               </h2>
               <p className="mt-8 max-w-[34ch] text-[clamp(1.1875rem,1.6vw,1.5rem)] leading-[1.35]">{contact.fit}</p>
