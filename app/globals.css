@@ -64,3 +64,149 @@
   background-color: currentColor;
   mask: var(--logo) center / contain no-repeat;
 }
+
+/*
+ * Motion. Subtle and one-shot: the hero arrives once, rows rise as they scroll into view, the
+ * ink rules draw, the availability dot breathes. All of it sits behind prefers-reduced-motion,
+ * and the scroll-linked parts behind support for scroll-driven animations, so without either
+ * the page is the static design.
+ */
+@keyframes js-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 1.25rem);
+  }
+}
+
+@keyframes js-reveal-photo {
+  from {
+    clip-path: inset(14% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes js-settle {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1.06;
+  }
+}
+
+@keyframes js-drift {
+  to {
+    translate: 0 3%;
+  }
+}
+
+@keyframes js-draw-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes js-underline {
+  from {
+    background-size: 0% 0.12em;
+  }
+}
+
+@keyframes js-pulse {
+  from {
+    scale: 1;
+    opacity: 0.55;
+  }
+  70%,
+  to {
+    scale: 2.8;
+    opacity: 0;
+  }
+}
+
+.rule-draw {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Hero, on load. --d staggers each piece. */
+  .enter {
+    animation: js-rise 0.9s var(--ease-out) var(--d, 0ms) both;
+  }
+
+  .enter-photo {
+    animation: js-reveal-photo 1.3s var(--ease-out) 350ms both;
+  }
+
+  .enter-photo img {
+    animation: js-settle 1.8s var(--ease-out) 350ms both;
+  }
+
+  /* The red underline draws in. A background stroke stands in for text-decoration so it can grow. */
+  .mark-draw {
+    text-decoration: none;
+    background: linear-gradient(var(--js-red), var(--js-red)) 0 calc(100% - 0.02em) / 100% 0.12em no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    animation: js-underline 0.9s var(--ease-out) var(--d, 0ms) both;
+  }
+
+  .pulse {
+    position: relative;
+  }
+
+  .pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: js-pulse 2.8s ease-out 1.6s infinite both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .enter-photo img {
+      animation:
+        js-settle 1.8s var(--ease-out) 350ms both,
+        js-drift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, exit;
+    }
+
+    .reveal {
+      animation: js-rise var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .mark-scroll {
+      animation-duration: auto;
+      animation-timing-function: var(--ease-out);
+      animation-timeline: view();
+      animation-range: cover 18% cover 42%;
+    }
+
+    .rule-draw {
+      border-top-color: transparent;
+    }
+
+    .rule-draw::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: -1px;
+      height: 1px;
+      background: var(--js-ink);
+      transform-origin: left;
+      animation: js-draw-x var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}

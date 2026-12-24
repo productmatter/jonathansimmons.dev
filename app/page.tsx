@@ -20,7 +20,7 @@ const section = "px-pad py-[clamp(5rem,10vw,9.5rem)]";
 const label = "label-mono flex items-center gap-3.5 text-(--js-muted) before:block before:h-px before:w-9 before:bg-current";
 const bigH2 = "text-[clamp(2.5rem,5.6vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.055em]";
 const textLink =
-  "rounded-[2px] underline decoration-(--js-red) decoration-1 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-2";
+  "group rounded-[2px] underline decoration-(--js-red) decoration-1 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-2";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 const readableDate = (iso: string) => dateFormat.format(new Date(`${iso}T00:00:00Z`));
@@ -29,11 +29,15 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
 // Profiles that are his, marked rel="me" so engines and other sites can verify the link.
 const ownProfiles = new Set(["GitHub", "LinkedIn", "Product Matter"]);
 
-function Marked({ before, mark, after }: { before: string; mark: string; after: string }) {
+type MarkedProps = { before: string; mark: string; after: string; draw?: string; delay?: number };
+
+function Marked({ before, mark, after, draw = "", delay }: MarkedProps) {
   return (
     <>
       {before}
-      <span className="mark-red">{mark}</span>
+      <span className={`mark-red ${draw}`} style={delay ? ({ "--d": `${delay}ms` } as CSSProperties) : undefined}>
+        {mark}
+      </span>
       {after}
     </>
   );
@@ -72,11 +76,21 @@ function ClientLogo({ name, logo }: { name: string; logo: string }) {
   );
 }
 
+function Arrow() {
+  return (
+    <span aria-hidden className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1">
+      →
+    </span>
+  );
+}
+
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
 function Cta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <a
       href="#contact"
-      className={`label-mono inline-flex items-center gap-2.5 rounded-full bg-(--js-red) px-5 py-3 text-white transition-colors duration-150 hover:bg-(--js-red-deep) ${className}`}
+      className={`group label-mono inline-flex items-center gap-2.5 rounded-full bg-(--js-red) px-5 py-3 text-white transition-colors duration-150 hover:bg-(--js-red-deep) ${className}`}
     >
       {children}
     </a>
@@ -115,25 +129,33 @@ export default function Home() {
           </ul>
         </nav>
         <Cta>
-          <span className="sm:hidden">Contact →</span>
-          <span className="max-sm:hidden">{contact.title} →</span>
+          <span className="sm:hidden">Contact</span>
+          <span className="max-sm:hidden">{contact.title}</span>
+          <Arrow />
         </Cta>
       </header>
 
       <main id="main" className="overflow-x-clip">
         {/* Hero: the name is the entity; the headline is how he works. */}
         <section aria-labelledby="name" className="px-pad bg-(--js-field) pt-[clamp(1.5rem,4vw,3.5rem)] text-(--js-on-field)">
-          <p className="label-mono opacity-75">{person.jobTitles.join(" · ")}</p>
+          <p className="enter label-mono opacity-75">{person.jobTitles.join(" · ")}</p>
           <h1
             id="name"
             className="mt-4 -ml-[0.05em] text-[19.5vw] leading-[0.82] font-bold tracking-[-0.065em] md:text-[11.9vw] md:leading-[0.8] md:whitespace-nowrap"
           >
-            {person.name}
+            {person.name.split(" ").map((word, i) => (
+              <span key={word}>
+                {i > 0 && " "}
+                <span className="enter inline-block [--rise:0.2em]" style={delay(90 + i * 90)}>
+                  {word}
+                </span>
+              </span>
+            ))}
           </h1>
-          <p className="mt-[clamp(1.75rem,3.4vw,3.25rem)] max-w-[17em] text-[clamp(1.875rem,4.3vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.045em] text-balance">
-            <Marked {...person.headline} />
+          <p style={delay(300)} className="enter mt-[clamp(1.75rem,3.4vw,3.25rem)] max-w-[17em] text-[clamp(1.875rem,4.3vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.045em] text-balance">
+            <Marked {...person.headline} draw="mark-draw" delay={950} />
           </p>
-          <figure className="relative mt-[clamp(2.25rem,4.5vw,4rem)] aspect-[4/5] overflow-hidden md:aspect-[16/7]">
+          <figure className="enter-photo relative mt-[clamp(2.25rem,4.5vw,4rem)] aspect-[4/5] overflow-clip md:aspect-[16/7]">
             <Image
               src={person.portrait}
               alt={`${person.name}, smiling, in a cream hoodie and a red plaid cap, against a concrete wall`}
@@ -169,7 +191,7 @@ export default function Home() {
           <div>
             <p className="mb-1.5 opacity-60">Availability</p>
             <p>
-              <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-(--js-red) align-[1px] ring-3 ring-(--js-on-field)" />
+              <span aria-hidden className="pulse mr-2 inline-block size-2 rounded-full bg-(--js-red) align-[1px] ring-3 ring-(--js-on-field)" />
               {record.availability}
             </p>
           </div>
@@ -181,13 +203,13 @@ export default function Home() {
             {services.title}
           </h2>
           <p className="mt-9 max-w-[24em] text-[clamp(1.625rem,3.1vw,3rem)] leading-[1.1] font-medium tracking-[-0.035em] text-balance">
-            <Marked {...person.intro} />
+            <Marked {...person.intro} draw="mark-draw mark-scroll" />
           </p>
-          <ol className="mt-[clamp(4rem,8vw,7.5rem)] border-t border-(--js-ink)">
+          <ol className="rule-draw mt-[clamp(4rem,8vw,7.5rem)] border-t border-(--js-ink)">
             {services.items.map((s, i) => (
               <li
                 key={s.name}
-                className="grid items-baseline gap-2 border-b border-(--js-rule) pt-7 pb-8 md:grid-cols-[4.5rem_1.1fr_1fr] md:gap-(--js-pad)"
+                className="reveal grid items-baseline gap-2 border-b border-(--js-rule) pt-7 pb-8 md:grid-cols-[4.5rem_1.1fr_1fr] md:gap-(--js-pad)"
               >
                 <span aria-hidden className="label-mono text-(--js-red-deep)">
                   {String(i + 1).padStart(2, "0")}
@@ -209,14 +231,14 @@ export default function Home() {
                 </h2>
                 <p className="mt-5">
                   <a href={principles.more.href} className={textLink}>
-                    {principles.more.label} →
+                    {principles.more.label} <Arrow />
                   </a>
                 </p>
               </div>
             </div>
             <ol>
               {principles.items.map((p, i) => (
-                <li key={p.name} className="grid grid-cols-[3rem_1fr] border-t border-(--js-rule) py-5.5">
+                <li key={p.name} className="reveal grid grid-cols-[3rem_1fr] border-t border-(--js-rule) py-5.5">
                   <span aria-hidden className="label-mono pt-1.5 text-(--js-red-deep)">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -235,7 +257,7 @@ export default function Home() {
           <h2 id="work-h" className={label}>
             {work.title}
           </h2>
-          <article aria-labelledby="work-featured" className="mt-9 grid gap-8 border-t border-(--js-ink) pt-8 md:grid-cols-[5fr_7fr] md:gap-(--js-pad)">
+          <article aria-labelledby="work-featured" className="rule-draw mt-9 grid gap-8 border-t border-(--js-ink) pt-8 md:grid-cols-[5fr_7fr] md:gap-(--js-pad)">
             <div>
               <h3 id="work-featured" className="text-[clamp(2.25rem,4vw,3.75rem)] leading-[0.95] font-bold tracking-[-0.055em]">
                 {featured.name}
@@ -255,12 +277,12 @@ export default function Home() {
               <p className="label-mono mt-4 text-(--js-muted)">{featured.resultsSource}</p>
               <p className="mt-5">
                 <a href={featured.href} className={textLink}>
-                  {featured.cta} →
+                  {featured.cta} <Arrow />
                 </a>
               </p>
             </div>
           </article>
-          <div className="mt-[4.5rem] flex flex-wrap items-center gap-x-[clamp(1.75rem,4vw,4rem)] gap-y-8 border-t border-(--js-rule) pt-7">
+          <div className="reveal mt-[4.5rem] flex flex-wrap items-center gap-x-[clamp(1.75rem,4vw,4rem)] gap-y-8 border-t border-(--js-rule) pt-7">
             <h3 className="label-mono text-(--js-muted)">{work.clientsLabel}</h3>
             <ul className="contents">
               {work.clients.map((c) => (
@@ -279,11 +301,11 @@ export default function Home() {
           </h2>
           <ul className="mt-14 grid gap-(--js-pad) md:grid-cols-2">
             {projects.items.map((p) => (
-              <li key={p.name} className="border-t border-(--js-on-field-rule) pt-6.5">
+              <li key={p.name} className="reveal border-t border-(--js-on-field-rule) pt-6.5">
                 <h3 className="text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.055em]">{p.name}</h3>
                 <p className="mt-4 max-w-[40ch] opacity-75">{p.note}</p>
                 <a href={p.href} className={`label-mono mt-5 inline-block ${textLink}`}>
-                  {host(p.href)} →
+                  {host(p.href)} <Arrow />
                 </a>
               </li>
             ))}
@@ -295,9 +317,9 @@ export default function Home() {
           <h2 id="writing-h" className={bigH2}>
             {writing.title}
           </h2>
-          <ol className="mt-12 border-t border-(--js-ink)">
+          <ol className="rule-draw mt-12 border-t border-(--js-ink)">
             {writing.items.map((w) => (
-              <li key={w.href} className="border-b border-(--js-rule)">
+              <li key={w.href} className="reveal border-b border-(--js-rule)">
                 <article className="grid gap-1.5 py-6.5 md:grid-cols-[11rem_1fr] md:gap-(--js-pad)">
                   <time dateTime={w.date} className="label-mono pt-2 text-(--js-muted)">
                     {readableDate(w.date)}
@@ -314,7 +336,7 @@ export default function Home() {
           </ol>
           <p className="mt-7">
             <a href={writing.more.href} className={textLink}>
-              {writing.more.label} →
+              {writing.more.label} <Arrow />
             </a>
           </p>
         </section>
@@ -324,9 +346,9 @@ export default function Home() {
           <h2 id="background-h" className={bigH2}>
             {background.title}
           </h2>
-          <dl className="mt-10 max-w-[56rem] border-t border-(--js-ink)">
+          <dl className="rule-draw mt-10 max-w-[56rem] border-t border-(--js-ink)">
             {background.items.map((b) => (
-              <div key={b.when} className="grid gap-1 border-b border-(--js-rule) py-4.5 sm:grid-cols-[9rem_1fr] sm:gap-5">
+              <div key={b.when} className="reveal grid gap-1 border-b border-(--js-rule) py-4.5 sm:grid-cols-[9rem_1fr] sm:gap-5">
                 <dt className="label-mono pt-0.5 text-(--js-muted)">{b.when}</dt>
                 <dd>{b.what}</dd>
               </div>
