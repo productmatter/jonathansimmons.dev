@@ -18,7 +18,7 @@ import { StructuredData } from "./structured-data";
 
 const section = "px-pad py-[clamp(5rem,10vw,9.5rem)]";
 const label = "label-mono flex items-center gap-3.5 text-(--js-muted) before:block before:h-px before:w-9 before:bg-current";
-const bigH2 = "text-[clamp(2.5rem,5.6vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.055em]";
+const bigH2 = "slide-in text-[clamp(2.5rem,5.6vw,5.5rem)] font-bold leading-[0.92] tracking-[-0.055em]";
 const textLink =
   "group rounded-[2px] underline decoration-(--js-red) decoration-1 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-2";
 
@@ -137,11 +137,11 @@ export default function Home() {
 
       <main id="main" className="overflow-x-clip">
         {/* Hero: the name is the entity; the headline is how he works. */}
-        <section aria-labelledby="name" className="px-pad bg-(--js-field) pt-[clamp(1.5rem,4vw,3.5rem)] text-(--js-on-field)">
+        <section aria-labelledby="name" className="field-glow px-pad bg-(--js-field) pt-[clamp(1.5rem,4vw,3.5rem)] text-(--js-on-field)">
           <p className="enter label-mono opacity-75">{person.jobTitles.join(" · ")}</p>
           <h1
             id="name"
-            className="mt-4 -ml-[0.05em] text-[19.5vw] leading-[0.82] font-bold tracking-[-0.065em] md:text-[11.9vw] md:leading-[0.8] md:whitespace-nowrap"
+            className="name-back mt-4 -ml-[0.05em] text-[19.5vw] leading-[0.82] font-bold tracking-[-0.065em] md:text-[11.9vw] md:leading-[0.8] md:whitespace-nowrap"
           >
             {person.name.split(" ").map((word, i) => (
               <span key={word}>
@@ -259,7 +259,7 @@ export default function Home() {
           </h2>
           <article aria-labelledby="work-featured" className="rule-draw mt-9 grid gap-8 border-t border-(--js-ink) pt-8 md:grid-cols-[5fr_7fr] md:gap-(--js-pad)">
             <div>
-              <h3 id="work-featured" className="text-[clamp(2.25rem,4vw,3.75rem)] leading-[0.95] font-bold tracking-[-0.055em]">
+              <h3 id="work-featured" className="slide-in text-[clamp(2.25rem,4vw,3.75rem)] leading-[0.95] font-bold tracking-[-0.055em]">
                 {featured.name}
               </h3>
               <p className="label-mono mt-3 text-(--js-muted)">{featured.role}</p>
@@ -302,7 +302,7 @@ export default function Home() {
           <ul className="mt-14 grid gap-(--js-pad) md:grid-cols-2">
             {projects.items.map((p) => (
               <li key={p.name} className="reveal border-t border-(--js-on-field-rule) pt-6.5">
-                <h3 className="text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.055em]">{p.name}</h3>
+                <h3 className="slide-in text-[clamp(2.25rem,4.6vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.055em]">{p.name}</h3>
                 <p className="mt-4 max-w-[40ch] opacity-75">{p.note}</p>
                 <a href={p.href} className={`label-mono mt-5 inline-block ${textLink}`}>
                   {host(p.href)} <Arrow />
@@ -357,10 +357,10 @@ export default function Home() {
         </section>
 
         {/* Contact: the page ends back on the cobalt it started with. */}
-        <section id="contact" aria-labelledby="contact-h" className={`${section} bg-(--js-field) text-(--js-on-field)`}>
+        <section id="contact" aria-labelledby="contact-h" className={`${section} field-glow bg-(--js-field) text-(--js-on-field)`}>
           <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-(--js-pad)">
             <div>
-              <h2 id="contact-h" className="max-w-[8ch] text-[clamp(3.5rem,8vw,8rem)] leading-[0.85] font-bold tracking-[-0.065em]">
+              <h2 id="contact-h" className="slide-in max-w-[8ch] text-[clamp(3.5rem,8vw,8rem)] leading-[0.85] font-bold tracking-[-0.065em]">
                 {contact.title}
               </h2>
               <p className="mt-8 max-w-[34ch] text-[clamp(1.1875rem,1.6vw,1.5rem)] leading-[1.35]">{contact.fit}</p>

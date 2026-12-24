@@ -210,3 +210,97 @@
     }
   }
 }
+
+/*
+ * Texture and idle life. A film grain sits over the whole page (static when motion is reduced),
+ * and a soft light drifts across the cobalt fields.
+ */
+.site::after {
+  content: "";
+  position: fixed;
+  inset: -8rem;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.2' intercept='-1.1'/%3E%3CfeFuncG type='linear' slope='3.2' intercept='-1.1'/%3E%3CfeFuncB type='linear' slope='3.2' intercept='-1.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+}
+
+.field-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.field-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(42rem 30rem at var(--gx, 78%) var(--gy, 18%), rgba(255, 255, 255, 0.13), transparent 70%);
+}
+
+@keyframes js-grain {
+  0% { translate: 0 0; }
+  20% { translate: -3rem 2rem; }
+  40% { translate: 2rem -4rem; }
+  60% { translate: -4rem -1rem; }
+  80% { translate: 3rem 3rem; }
+  100% { translate: 0 0; }
+}
+
+@property --gx {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 78%;
+}
+
+@property --gy {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 18%;
+}
+
+@keyframes js-glow {
+  0% { --gx: 78%; --gy: 18%; }
+  33% { --gx: 22%; --gy: 34%; }
+  66% { --gx: 60%; --gy: 72%; }
+  100% { --gx: 78%; --gy: 18%; }
+}
+
+@keyframes js-name-back {
+  to {
+    translate: 0 18%;
+    opacity: 0.35;
+  }
+}
+
+@keyframes js-slide-in {
+  from {
+    translate: var(--slide, 6vw) 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site::after {
+    animation: js-grain 0.9s steps(5) infinite;
+  }
+
+  .field-glow::before {
+    animation: js-glow 26s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .name-back {
+      animation: js-name-back linear both;
+      animation-timeline: view();
+      animation-range: exit -20% exit 100%;
+    }
+
+    .slide-in {
+      animation: js-slide-in var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
